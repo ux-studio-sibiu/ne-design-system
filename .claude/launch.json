@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "design-system",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["C:/Users/razvan.turcanu/AppData/Local/Temp/claude/s/030885174076/scratchpad/static-server.js", "D:/desktop visma/dev/design-system", "8923"],
+      "port": 8923
+    }
+  ]
+}
