@@ -1,0 +1,99 @@
+/* The specimen page itself: a grey stage with the components laid out as cards. Not part of the design system:
+   pages take tokens.css, panel.css, controls.css and components.css, never this file. */
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: #444447; color: var(--bg);
+  font-family: var(--ui-mono); font-size: 11px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.specimen-head {
+  max-width: 1240px; margin: 0 auto; padding: 40px 16px 8px;
+
+  h1 { margin: 0 0 6px; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; }
+  p { margin: 0; max-width: 760px; color: #c8c8c8; }
+  code { color: var(--bg); }
+}
+
+.specimen-nav {
+  max-width: 1240px; margin: 0 auto; padding: 16px 16px 0;
+  display: flex; flex-wrap: wrap; gap: 6px;
+
+  /* the pills filter the cards below: several can be on at once, none on shows every card */
+  button {
+    padding: 2px 7px; border: 1px solid #c8c8c8; background: none; color: #e6e6e6;
+    font: inherit; letter-spacing: .04em; cursor: pointer;
+  }
+  button:hover { border-color: var(--bg); color: var(--bg); }
+  button.is-active { background: var(--bg); color: var(--ink); border-color: var(--bg); }
+
+  .clear-filters {
+    display: inline-flex; align-items: center; gap: 5px;
+    border-style: dashed;
+
+    &[hidden] { display: none; }
+  }
+  .clear-icon {
+    width: 12px; height: 12px; background: currentColor;
+    mask: var(--icon-refresh) center / contain no-repeat;
+  }
+}
+
+.specimen-grid > .specimen.is-filtered-out { display: none; }
+
+.specimen-grid {
+  max-width: 1240px; margin: 0 auto; padding: 24px 16px 64px;
+  /* column first: the cards run down one column, then the next, each column packed, so a short card leaves no
+     hole beside a tall one; more air between cards in a column than between the columns */
+  columns: 340px; column-gap: 40px;
+}
+.specimen-grid > .specimen { break-inside: avoid; margin-bottom: 72px; }
+.specimen-grid > .specimen > :last-child { margin-bottom: 14px; } /* room for the hatch shadow inside the card's box */
+
+/* one component: its name, the rule it follows, where it lives today, then the component itself */
+.specimen {
+  scroll-margin-top: 16px;
+
+  h2 { margin: 0 0 4px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+  .rule { margin: 0 0 4px; color: #d8d8d8; }
+  .source { margin: 0 0 12px; color: #b0b0b0; font-size: 10px; }
+  .source code, .rule code { color: #e6e6e6; }
+}
+
+/* A panel laid out in the page instead of floating over a stage: the same window, its ring and its hatch. */
+.specimen .panel {
+  position: relative; top: auto; right: auto; z-index: 0; /* still a stacking context, so the hatch's z-index -1 stays above the page */
+  width: var(--panel); max-width: 100%; max-height: none;
+}
+.specimen .panel .pbody { overflow: visible; }
+.specimen .panel.has-side-tabs { margin-left: 48px; } /* room for the tabs out of its left edge */
+
+
+/* the fine tuning specimen's key list: the info card's rows, laid in the section instead of floating */
+.key-list {
+  font-family: var(--ui-sans); font-size: 11px; line-height: 1.6; color: var(--muted);
+  ul { margin: 0; padding: 0; list-style: none; }
+  li { position: relative; padding: 5px 0 5px 13px; }
+  li + li { border-top: 1px solid var(--faint); }
+  li::before { content: ""; position: absolute; left: 1px; top: calc(5px + .62em); width: 5px; height: 5px; background: var(--ink); }
+  kbd { padding: 0 4px; font: 700 10px var(--ui-mono); background: var(--bg); color: var(--ink); border: 1px solid var(--faint); }
+}
+
+/* token swatches and the icon sheet */
+.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.swatches li { font-size: 10px; color: var(--muted); }
+.swatches .chip-colour { display: block; height: 34px; margin-bottom: 3px; border: 1px solid var(--ink); }
+.icon-sheet { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 6px; margin: 0; padding: 0; list-style: none; }
+.icon-sheet li { display: flex; align-items: center; gap: 6px; font-size: 10px; color: var(--muted); overflow: hidden; }
+.icon-sheet li::before { width: 16px; height: 16px; color: var(--ink); }
+.faces p { margin: 0 0 6px; color: var(--ink); }
+
+@media (max-width: 420px) {
+  .specimen-grid { grid-template-columns: 1fr; }
+}
+
+/* the Copy a look card's swatches: four squares in a row to copy a colour between */
+.copy-look-demo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.copy-look-demo button { aspect-ratio: 1; height: auto; min-width: 0; padding: 0; border: 1px solid var(--ink); }

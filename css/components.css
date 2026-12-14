@@ -1,0 +1,477 @@
+/* Panel design system: components. What the collection's pages add to the randomize-studio panel (panel.css,
+   controls.css, copied in beside this file), gathered from interactive-particles/ and cubism/ as they were when the
+   design system was started. index.html shows every one of them; components.json lists them with how to spot each
+   in a repo. Load order: tokens.css, panel.css, controls.css, components.css. */
+
+/* ===== window ===== */
+/* A white ring outside the studio's 2px black edge, so the window still reads against the black stage. */
+.panel { z-index: 10002; outline: 2px solid var(--bg); }
+/* The studio's hatched shadow strips (panel.css), widened by the ring's 2px and tucked under it: they start at the
+   black edge and the white ring paints over their first 2px. z-index -1 puts them below the outline, which
+   otherwise paints under positioned children (the panel is a stacking context, so they still sit above the page). */
+.panel::before { z-index: -1; top: 12px; bottom: -12px; right: -12px; width: 12px; }
+.panel::after { z-index: -1; left: 12px; right: -12px; bottom: -12px; height: 12px; }
+
+
+/* ===== floating cards: the info sheet and dropdown lists =====
+   Placed the way stop-motion-studio places its option menus: a card hung just under the button that opened it (8px
+   clear of it), lined up with that button's edge, over whatever follows, so opening it moves nothing. One row per
+   item, rows parted by a thin line. Escape or a click outside shuts it (the page's script). With no room below, it
+   opens above instead ([data-flip="up"] on its holder). Drawn as this design system draws a window: 2px ink edge,
+   the white ring outside it, and a small hatch shadow tucked under the ring. Short, so it never scrolls: a scroll
+   box would clip the shadow. Inside a scrolling panel body the card is clipped by the body; keep it near the top or
+   place it fixed to the window. */
+.panel .help, .multi-pick .menu {
+  position: absolute; z-index: 30;   /* a stacking context of its own, so the hatch's -1 stays above the panel */
+  background: var(--bg); color: var(--ink);
+  border: 2px solid var(--ink); outline: 2px solid var(--bg);
+
+  &::before, &::after {
+    content: ""; position: absolute; z-index: -1; pointer-events: none;   /* -1: under the ring */
+    background: url("../patterns/diagonal.svg") 0 0 / 5px 5px repeat;
+  }
+  &::before { top: 8px; bottom: -10px; right: -10px; width: 10px; }   /* down the right edge */
+  &::after { left: 8px; right: -10px; bottom: -10px; height: 10px; }  /* along the bottom */
+}
+
+/* The info sheet (panel.css .help): what the mouse and keys do in this view, as a list with square bullets, the
+   panel's own mark, in place of the studio's dashes. Its title line names the view. It hangs under the info button,
+   the first thing in the titlebar, so from the panel's left edge, just under the titlebar (--phead). */
+.panel .help {
+  top: calc(var(--phead) + 4px); left: 8px; width: min(260px, calc(100% - 16px));
+  padding: 4px 14px;
+  &[hidden] { display: none; }
+  &::before, &::after { content: none; } /* no hatch shadow: the info card sits flat on the panel, edge and ring only */
+  .help-title { margin: 0; padding: 9px 0 7px; border-bottom: 1px solid var(--ink); color: var(--ink); font-family: var(--ui-mono); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  li { margin: 0; padding: 7px 0 7px 13px; }
+  li + li { border-top: 1px solid var(--faint); }
+  li::before { top: calc(7px + .62em); width: 5px; height: 5px; background: var(--ink); }
+}
+
+/* The panel's body keeps room for its scrollbar even when nothing scrolls, so the rows don't shift sideways when
+   the layout view swaps sections and the scrollbar comes and goes. */
+.panel .pbody { scrollbar-gutter: stable; }
+/* Titlebar marks and their flash: an action button inverts for ~900 ms once it has done its job. */
+/* Copy prompt, beside minimize: two overlapping sheets, drawn like the studio's other marks (a mask in
+   currentColor), the same mark as static-background's Copy settings. Inverted for a moment once copied. */
+[data-mark="copy"] {
+  --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M7 2h11v12H7zm2 2v8h7V4zM2 6h3v2H4v8h7v-1h2v3H2z'/%3E%3C/svg%3E");
+}
+
+/* Close, last in the titlebar of a panel laid over someone else's page (the studio's texture and type kits): shuts
+   the panel and puts that page back. A cross of two 2px bars, drawn like the other marks, in place of the kits' x. */
+[data-mark="close"] {
+  --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.3 2.9L10 8.6l5.7-5.7 1.4 1.4-5.7 5.7 5.7 5.7-1.4 1.4-5.7-5.7-5.7 5.7-1.4-1.4 5.7-5.7-5.7-5.7z'/%3E%3C/svg%3E");
+}
+
+/* Settings: three slider tracks with their knobs at different stops, the mark for a panel's settings pane. */
+[data-mark="settings"] {
+  --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2 4h16v2H2zM5 2h3v6H5zM2 9h16v2H2zM12 7h3v6h-3zM2 14h16v2H2zM7 12h3v6H7z'/%3E%3C/svg%3E");
+}
+
+/* Save settings, before copy: the classic floppy disk, the same mark as game-dev.ro's background tools. */
+[data-mark="save"] {
+  --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M2 2h12.6L18 5.4V18H2zM5 2.8h8.2v4.6H5zM10.6 3.6h1.6v3h-1.6zM5 10.6h10v6.4H5z'/%3E%3C/svg%3E");
+}
+
+/* Reset, before save: back to the page's defaults, forgetting the saved settings (data-mark="undo", controls.css).
+   Copy, save and reset all flash the same way once done: inverted to paper for a moment. */
+.phead .is-copied, .phead .is-saved, .phead .is-reset { background: var(--bg); color: var(--ink); }
+/* a group's reset sits at the right end of its header, after the "in use" dot that follows the name */
+.sub h4 .group-reset { order: 1; }
+.grp h3 .is-reset, .sub h4 > button.is-reset, .btnrow .is-reset, .row > button.is-reset, .row > button.is-reset:hover { background: var(--ink); color: var(--bg); }
+/* Undo / redo with nothing to step to: dimmed, and no hover. */
+.phead button:disabled, .phead button:disabled:hover { background: transparent; color: var(--muted); border-color: var(--muted); cursor: default; }
+/* The layout view's button: pressed, it stays inverted, as the studio's pressed buttons do. */
+.phead .layout-toggle[aria-pressed="true"] { background: var(--bg); color: var(--ink); }
+
+/* ===== sections ===== */
+/* Section headers here don't fold open and shut as the studio's do, so they don't look clickable. */
+.panel .grp h3 { cursor: default; }
+.panel .grp h3:hover { color: var(--ink); }
+.panel .grp[hidden], .panel .row[hidden] { display: none; }
+/* ...except those that do (data-fold: Areas, Layouts): the chevron first, the header the toggle */
+.panel .grp[data-fold] > h3 { cursor: pointer; }
+.panel .grp[data-fold] > h3:hover { color: var(--ink); } /* a header under the pointer stays ink: it does not lighten */
+.panel .grp[data-fold] > h3 .chev { margin-right: 2px; }
+
+/* The picked screen's property groups fold open and shut, as the studio's sub-layers do (panel.css draws the
+   chevron and hides .collapsed bodies); here the whole header is the toggle. */
+/* Sub-groups sit indented under their section, 18 px in, so they read as belonging to it rather than as sections
+   of their own; their dividing line starts at the indent too. */
+.panel .sub { margin-left: 18px; }
+/* In the Screen section the dropdown spans the section, no label, and the property groups line up with it at the
+   left edge (no indent); the first group needs no line above it, the dropdown already parts it. */
+.panel .row.screen-pick { margin-bottom: 4px; }
+.panel .row.screen-pick ~ .sub { margin-left: 0; }
+.panel .row.screen-pick + .sub { border-top: 0; }
+.panel .sub h4 { cursor: pointer; }
+.panel .sub h4:hover { color: var(--ink); }
+.panel .sub h4 .chev { margin-right: 2px; }
+/* a group that is doing something to the picked screen says so, as a dot after its name */
+.panel .sub.is-active h4::after { content: ""; width: 5px; height: 5px; margin-left: 2px; background: currentColor; border-radius: 50%; }
+
+/* The texture's "none" tile: an empty swatch struck through with a hairline. */
+.pattern-grid button[data-pattern=""] {
+  background-image: linear-gradient(to top right, transparent calc(50% - 0.5px), var(--muted) 50%, transparent calc(50% + 0.5px));
+}
+
+/* The tools, as a drawing program's toolbar (Photoshop, Archicad): square chips with a mark each, the picked one
+   inverted. The name stays in the chip for screen readers, hidden; the title says it and the key. Marks are 20 x 20
+   masks: an arrow, a line between its two end nodes, a rectangle, a circle, a polygon, a T, scissors. */
+.tool-chips {
+  gap: 4px;
+
+  label { position: relative; width: 28px; height: 26px; padding: 0; justify-content: center; }
+  label::before { width: 16px; height: 16px; }
+  .tool-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+[data-mark="tool-select"] { --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 2v15l4-4 2.6 5.4 2.2-1-2.6-5.4H17z'/%3E%3C/svg%3E"); }
+[data-mark="tool-line"] { --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 15L15 5' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M2 14h4v4H2zM14 2h4v4h-4z'/%3E%3C/svg%3E"); }
+[data-mark="tool-rect"] { --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='3' y='5' width='14' height='10' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E"); }
+[data-mark="tool-circle"] { --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='7' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E"); }
+[data-mark="tool-polygon"] { --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 3l7 5-2.7 9H5.7L3 8z' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+[data-mark="tool-text"] { --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 3h14v4h-2V5h-4v10h2v2H7v-2h2V5H5v2H3z'/%3E%3C/svg%3E"); }
+[data-mark="tool-trim"] { --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke='%23000' stroke-width='2'%3E%3Ccircle cx='5' cy='15' r='2.5'/%3E%3Ccircle cx='15' cy='15' r='2.5'/%3E%3Cpath d='M6.6 13L14 2M13.4 13L6 2'/%3E%3C/g%3E%3C/svg%3E"); }
+
+
+/* A dropdown of checkboxes (the Randomize section's effects): shut, it reads like the studio's select, the checked
+   names as its value; open, a list of checkboxes hangs below it, over what follows. */
+.row > .multi-pick {
+  position: relative; flex: 1 1 auto; min-width: 0;
+
+  summary {
+    list-style: none; height: var(--ctl); padding: 0 22px 0 7px; line-height: calc(var(--ctl) - 2px);
+    border: 1px solid var(--ink); background: var(--bg); color: var(--ink); cursor: pointer;
+    font-family: var(--ui-mono); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23000'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 7px center; background-size: 8px 5px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { background-color: var(--wash); }
+  &.is-empty summary { color: var(--muted); }
+
+  /* the list: a floating card (above) hung 8px under the field, its left edge on the field's, at least as wide */
+  .menu { left: 0; min-width: 100%; top: calc(100% + 8px); padding: 2px 0; }
+  &[data-flip="up"] .menu { top: auto; bottom: calc(100% + 8px); }
+  .menu label { display: flex; align-items: center; gap: 8px; padding: 7px 10px; font-family: var(--ui-mono); font-size: 11px; color: var(--ink); cursor: pointer; white-space: nowrap; }
+  .menu label + label { border-top: 1px solid var(--faint); }
+  .menu label:hover { background: var(--wash); }
+  .menu label.all + label { border-top-color: var(--ink); } /* "all" parted from the items by a stronger line */
+  .menu input { margin: 0; accent-color: var(--ink); }
+}
+
+/* Saved thumbnails (layouts, photos): a wrapping row of small tiles, a layout drawn in black outlines on white, a
+   photo small; the one in use is framed. The trashcan shows in a tile's corner under the pointer or focus; armed (one
+   click), the tile turns the warning red. */
+.thumb-list {
+  display: flex; flex-wrap: wrap; gap: 6px;
+
+  .thumb { position: relative; display: block; }
+  .thumb-load {
+    display: block; height: auto; min-width: 0; padding: 0;
+    border: 1px solid var(--ink); background: var(--bg);
+
+    &:hover, &:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; background: var(--bg); }
+    canvas { display: block; }
+    img { display: block; width: 64px; height: 40px; object-fit: cover; }
+  }
+  .thumb.is-current .thumb-load { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .row-action {
+    position: absolute; top: 2px; right: 2px;
+    width: 16px; min-width: 16px; height: 16px; padding: 0; font-size: 0;
+    background: var(--bg); color: var(--ink); border: 1px solid var(--ink);
+    visibility: hidden;
+
+    &::before { width: 10px; height: 10px; }
+    &:hover { background: var(--ink); color: var(--bg); }
+  }
+  .thumb:hover .row-action, .thumb:focus-within .row-action, .thumb.is-armed .row-action { visibility: visible; }
+  .thumb.is-armed .thumb-load { outline: 2px solid var(--warn); outline-offset: 1px; }
+  .thumb.is-armed .row-action { background: var(--warn); color: #ffffff; border-color: var(--warn); }
+}
+.thumb-empty { margin: 0; font-size: 10px; color: var(--muted); }
+.grp h3 .layout-save.is-saved, .btnrow .is-saved { background: var(--ink); color: var(--bg); }
+.thumb-list.photo-list:not(:empty) { margin-top: 8px; }
+/* Save photo with nothing to save (an upload, the default, one already kept): quiet, and it refuses the click. */
+.btnrow button:disabled:not(.is-saved), .btnrow button:disabled:not(.is-saved):hover { background: var(--bg); color: var(--faint); border-color: var(--faint); cursor: default; }
+
+/* ===== the mode switch that is a section's title ===== */
+/* A switch that is a section's header: the mode it is in as the title (light / dark particles), followed by
+   the knob. The studio has none, so it is drawn in its terms: a hairline track and the
+   slider's solid block for a knob, inverted to solid ink when on. The checkbox stays in the label, invisible
+   but focusable, so the keyboard and screen readers still get it. */
+.grp h3 .toggle {
+  position: relative;
+  display: inline-flex; align-items: center; gap: 10px;
+  color: var(--ink); cursor: pointer;
+
+  input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+
+  .knob {
+    position: relative; width: 26px; height: 14px;
+    border: 1px solid var(--ink); background: var(--bg);
+    transition: background-color .12s ease;
+  }
+  .knob::before {
+    content: ""; position: absolute; top: 1px; left: 1px;
+    width: 8px; height: 10px; background: var(--ink);
+    transition: transform .14s cubic-bezier(.33, 0, .2, 1), background-color .12s ease;
+  }
+
+  /* The title names the current mode. Both names sit in one grid cell and the other one is only made
+     invisible, so the label is always as wide as the longer name and the knob never shifts when it swaps. */
+  .toggle-label { display: grid; }
+  .toggle-label > span { grid-area: 1 / 1; }
+  .when-on { visibility: hidden; }
+  &:has(input:checked) .when-off { visibility: hidden; }
+  &:has(input:checked) .when-on { visibility: visible; }
+
+  &:hover { color: var(--muted); }
+  &:has(input:checked) .knob { background: var(--ink); }
+  &:has(input:checked) .knob::before { background: var(--bg); transform: translateX(14px); }
+  &:has(input:focus-visible) .knob { outline: 2px solid var(--ink); outline-offset: 2px; }
+}
+
+/* ===== rows: slider fine tuning ===== */
+/* Fine tuning (shared/fine-tune.js): a small ▲ / ▼ pair stacked at the end of each slider row, after the value.
+   One hairline box split by a hairline, as the studio draws its fields; solid triangles in ink, inverted under
+   the pointer like the studio's buttons. Exactly a row's height (--ctl), so rows keep their rhythm. */
+.row > .nudge-pair {
+  flex: none; display: grid; grid-template-rows: 1fr 1fr;
+  width: 12px; height: var(--ctl); margin-left: -4px;
+  border: 1px solid var(--ink);
+}
+.nudge-pair button {
+  height: auto; min-width: 0; padding: 0;
+  border: 0; background: var(--bg); color: var(--ink);
+  touch-action: manipulation;
+}
+.nudge-pair button + button { border-top: 1px solid var(--ink); }
+.nudge-pair button::before {
+  content: ""; width: 6px; height: 4px; background: currentColor;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.nudge-pair .nudge-down::before { clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.nudge-pair button:hover { background: var(--ink); color: var(--bg); }
+/* The pair shows only on the row whose value was clicked; elsewhere it keeps its room, so values never shift. The
+   value is the button that brings it up, a light grey under the pointer and while its arrows show (as cubism). */
+.row:not(.is-tuning) > .nudge-pair { visibility: hidden; }
+.row > output[role="button"] { cursor: pointer; padding: 0 3px; margin-right: -3px; }
+.row > output[role="button"]:hover, .row.is-tuning > output { background: var(--wash); }
+.row > output[role="button"]:focus-visible { outline: 1px solid var(--ink); outline-offset: 1px; }
+
+/* ===== buttons ===== */
+/* Upload is a <label> round a file input; beside the reset it takes the same share of the row. */
+.btnrow .uploadbtn { flex: 1; width: auto; margin-top: 0; }
+/* Clear the image: a picture struck through, in the Image header. */
+[data-mark="image-clear"] { --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2'%3E%3Crect x='2' y='4' width='16' height='12'/%3E%3Cpath d='M5 13l3-3 2 2 2-3 3 4' stroke-width='1.5'/%3E%3Cpath d='M2 18L18 2'/%3E%3C/svg%3E"); }
+/* Clear the layout: a frame with a triangle and a circle in it, struck through, in the Layouts header. */
+[data-mark="layout-clear"] { --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2'%3E%3Crect x='2' y='4' width='16' height='12'/%3E%3Cpath d='M5 13l2.5-5 2.5 5z' stroke-width='1.5'/%3E%3Ccircle cx='13' cy='10' r='2.5' stroke-width='1.5'/%3E%3Cpath d='M2 18L18 2'/%3E%3C/svg%3E"); }
+
+/* Templates, drawn as game-dev.ro's background templates: a bordered list of rows (the name loads it, the picked row
+   inverted and carrying its trashcan), then the name field with its save button, one control. */
+.template-list {
+  max-height: 168px; overflow: auto; margin: 2px 0 8px;
+  border: 1px solid var(--ink);
+  scrollbar-width: thin; scrollbar-color: var(--faint) transparent;
+}
+.template-row {
+  display: flex; align-items: center; gap: 6px; height: 20px; padding-right: 6px;
+  background: var(--bg); color: var(--muted); font-size: 10px;
+
+  &:hover { background: var(--wash); color: var(--ink); }
+  &.is-selected { background: var(--ink); color: var(--bg); }
+
+  .row-load {
+    flex: 1 1 auto; min-width: 0; justify-content: flex-start; gap: 8px;
+    height: 20px; padding: 0 6px; border: 0; background: transparent; color: inherit;
+    font-size: 10px; font-weight: 400; letter-spacing: .02em; text-transform: none;
+
+    &:hover, &:active { background: transparent; color: inherit; }
+  }
+
+  .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .meta { flex: none; margin-left: auto; font-variant-numeric: tabular-nums; opacity: .7; }
+
+  /* the picked row's trashcan: paper on ink, inverted under the pointer */
+  .row-action {
+    flex: none; width: 18px; min-width: 18px; height: 16px; padding: 0; font-size: 0;
+    background: transparent; color: var(--bg); border: 1px solid transparent;
+
+    &::before { width: 11px; height: 11px; }
+    &:hover { background: var(--bg); color: var(--ink); border-color: var(--bg); }
+  }
+
+  /* Armed (one click on the trash, a second deletes): the whole row turns the warning red the collection uses for
+     its red budget chip, and its name reads 'delete "name"? click the trash again'. Unmistakable, unlike an
+     inverted icon, which looked the same as the hover it was clicked from. */
+  &.is-armed { background: var(--warn); color: #ffffff; }
+  &.is-armed .row-action { background: #ffffff; color: var(--warn); border-color: #ffffff; }
+}
+.template-empty { margin: 0; padding: 7px 6px; font-size: 10px; color: var(--muted); }
+
+.row > .name-field {
+  display: flex; flex: 1 1 auto; min-width: 0;
+
+  input[type="text"] { flex: 1 1 auto; min-width: 0; }
+  /* The studio's focus ring sits 2px outside a control; here it ran over the save button beside the field. Drawn
+     inside instead, for the field and its button alike. */
+  :focus-visible { outline-width: 1px; outline-offset: -4px; }
+  button { flex: none; width: var(--ctl); height: var(--ctl); border-left: 0; }
+  button.is-saved { background: var(--ink); color: var(--bg); }
+}
+
+/* Areas (layout view): a row per area, nothing but its name field ("area 1" until renamed). The row whose field is
+   focused or hovered lights its area on the canvas. */
+.area-list {
+  .row { margin: 3px 0; }
+  input[type="text"] { padding-right: 7px; }
+}
+.area-empty { margin: 0; font-size: 10px; color: var(--muted); }
+
+/* The photo in use, small, above the Image buttons: the section's width, its own proportions (nothing cropped). */
+.image-preview { display: block; width: 100%; height: auto; margin-bottom: 8px; border: 1px solid var(--ink); }
+.image-preview[hidden] { display: none; }
+
+/* ===== the image section ===== */
+/* The image section: a tile per image on offer (main.js PRESETS) and one for the upload. The picked one is framed in
+   ink, as the studio frames its picked pattern tile. The radio inside stays focusable for the keyboard. */
+/* as many columns as fit at 52px or more, each stretched so the row fills the section edge to edge; tiles square */
+.image-picker { display: grid; grid-template-columns: repeat(auto-fit, minmax(52px, 1fr)); gap: 6px; }
+.image-tile { position: relative; cursor: pointer; }
+.image-tile[hidden] { display: none; }
+.image-tile input { position: absolute; opacity: 0; pointer-events: none; }
+.image-tile .thumb {
+  display: block; width: 100%; aspect-ratio: 1;
+  background: var(--wash) center / cover no-repeat;
+  border: 1px solid var(--faint);
+}
+.image-tile:hover .thumb { border-color: var(--ink); }
+.image-tile:has(input:checked) .thumb { border-color: var(--ink); outline: 2px solid var(--ink); outline-offset: 1px; }
+.image-tile:has(input:focus-visible) .thumb { outline: 2px dashed var(--ink); outline-offset: 1px; }
+
+/* ===== chips ===== */
+/* Choice chips, hollow: ink outline and ink text when not picked (the studio draws them grey), solid ink when picked. */
+.chips label { color: var(--ink); border-color: var(--ink); }
+.chips label:hover { background: var(--wash); }
+.chips label:has(input:checked):hover { background: var(--ink); }
+
+/* The particle shape as its own picture, drawn as the fragment shader draws it (the quad is the whole 20 x 20 box),
+   a mask in currentColor through the studio's [data-mark]::before. Its name stays for screen readers and the tooltip. */
+[data-mark="shape-circle"] { --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='9'/%3E%3C/svg%3E"); }
+[data-mark="shape-square"] { --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='1' y='1' width='18' height='18'/%3E%3C/svg%3E"); }
+[data-mark="shape-diamond"] { --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0l10 10-10 10L0 10z'/%3E%3C/svg%3E"); }
+[data-mark="shape-ring"] { --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M10 .4a9.6 9.6 0 1 1 0 19.2A9.6 9.6 0 0 1 10 .4zm0 4.8a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6z'/%3E%3C/svg%3E"); }
+[data-mark="shape-cross"] { --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7.2 2h5.6v16H7.2zM2 7.2h16v5.6H2z'/%3E%3C/svg%3E"); }
+.chips.shape-chips label { width: 26px; padding: 0; justify-content: center; }
+.chips.shape-chips label::before { width: 11px; height: 11px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Text buttons (Upload, Random photo, Plain screen...) and icon buttons, in the titlebar and in a section's header
+   alike, take a 2px ink border, heavier than the hairline fields and chips, so an action reads apart from a
+   setting. */
+.btnrow button, .uploadbtn, .iconbtn { border-width: 2px; }
+
+/* ===== every section folds (js/fold.js) =====
+   The chevron first in the header, on the left; the header the toggle (its own controls excepted); the section's
+   contents in a .grp-body, which panel.css hides when the section is .collapsed. A header under the pointer stays
+   ink: it does not lighten. */
+.panel .grp > h3:has(> .chev) { cursor: pointer; }
+.panel .grp > h3:has(> .chev):hover { color: var(--ink); }
+.panel .grp > h3 > .chev { margin-right: 2px; }
+/* The chevron a size up from the studio's (7px for its 5), and lifted a pixel: capitals sit above the middle of
+   the line, so a chevron centred on the line looked low beside them. */
+.panel .chev { border-left-width: 7px; border-top-width: 5px; border-bottom-width: 5px; transform: translateY(-1px) rotate(90deg); }
+.panel .grp.collapsed > h3 > .chev, .panel .sub.collapsed > h4 > .chev { transform: translateY(-1px) rotate(0deg); }
+.panel .grp > h3 > .chev:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* ===== a field for several lines (typed text): the text field's look, taller, resizing down only ===== */
+.row > textarea {
+  flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 4px 7px;
+  border: 1px solid var(--ink); border-radius: 0; background: var(--bg); color: var(--ink);
+  font: 11px/1.4 var(--ui-mono); resize: vertical;
+}
+.row > textarea:focus-visible { outline-width: 1px; outline-offset: -4px; }
+
+/* a small checkbox at the far end of a row, after its control (fill edges, beside the background): its label reads
+   as a row label, grey with no hover */
+.row > input[type="color"] + .inline-check { margin-left: auto; }
+/* a chip's own colour (a solid tone), right after the chips, no label of its own */
+.row > .chips + input[type="color"] { margin-left: 8px; }
+.row > .inline-check > label, .row > .inline-check > label:hover { color: var(--muted); }
+
+/* Pills as tabs: a row of chips, each as wide as the others, picking which of a section's option sets shows below it;
+   the others are hidden in place, not greyed (interactive-particles' Source: image / text). */
+.chips.pill-tabs { margin: 30px 0; gap: 0; } /* touching, one bar: read as tabs; 30px clear of what is above and below */
+.chips.pill-tabs label { flex: 1; justify-content: center; }
+.chips.pill-tabs label + label { border-left-width: 0; } /* one shared line between neighbours, not two */
+/* The picker's last two tiles bring a photo in: a random one (the studio's dice), then an upload. Dotted squares,
+   the mark over the name, a grey wash under the pointer. */
+.image-tile.action-tile {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  width: 100%; height: auto; aspect-ratio: 1; margin: 0; padding: 0; box-sizing: border-box;
+  background: none; border: 2px dotted var(--ink); border-radius: 0; color: var(--ink);
+  font: 700 9px var(--ui-mono); letter-spacing: .1em; text-transform: uppercase;
+}
+.image-tile.action-tile::before { width: 16px; height: 16px; margin: 0; }
+.image-tile.action-tile .tile-name { text-align: center; line-height: 1.25; }
+.image-tile.action-tile:hover { background: var(--wash); color: var(--ink); } /* a grey wash under the pointer, as the chips and values */
+/* the keyboard's ring only: a click leaves no frame (the photo tile it fills is the picked one) */
+.image-tile.action-tile:focus-visible, .image-tile.action-tile:has(:focus-visible) { outline: 2px dashed var(--ink); outline-offset: 1px; }
+.image-tile.random-tile.is-loading { cursor: progress; opacity: .5; } /* a photo on its way */
+
+/* Side tabs: a column of icon tabs ("ears") out of the window's left edge, one per pane of the panel, the open one
+   joined to the window: the paper, full width, reaching over the edge (its ring on the outside edges only). The
+   closed ones are tucked under the window, so they show narrower (30 px of 40), in the wash, clear of the window's
+   black edge, which runs on unbroken past them; under the pointer they take the paper. No animation: a switch is instant. Each pane names itself in a .pane-title. */
+.panel {
+  .side-tabs { position: absolute; top: calc(var(--phead) + 8px); right: 100%; display: flex; flex-direction: column; gap: 6px; }
+
+  /* Never shorter than its tabs, so none is left hanging below a short pane: the titlebar, the 8px above the tabs,
+     each tab (40px) and the gap after it (6px), 8px clear under the last, and the 2px edge top and bottom.
+     js/tabs.js writes --side-tab-count; 3 until it runs. */
+  &:has(> .side-tabs) { min-height: calc(var(--phead) + var(--side-tab-count, 3) * 46px + 14px); }
+
+  /* A pane's last section, like the body's (panel.css), draws no rule of its own: it would sit on the window's
+     bottom edge and thicken it to 3px. */
+  .pane > .grp:last-child { border-bottom: none; }
+
+  .side-tab {
+    width: 40px; height: 40px; padding: 0;
+    background: var(--wash); color: var(--ink); /* the mark stays ink: the wash alone says it is closed */
+    border: 2px solid var(--ink); border-right: 0;
+    box-shadow: 0 0 0 2px var(--bg);        /* the window's white ring, round the ear too */
+    transform: translateX(8px);             /* closed: 8 px of it under the window... */
+    clip-path: inset(-2px 10px -2px -2px);  /* ...that part hidden, and 2 px more: the tabs sit on the window's inner
+                                               edge (right: 100%), so this keeps its black border clear */
+
+    &::before { width: 18px; height: 18px; translate: -5px 0; } /* the mark in the middle of what shows */
+    &:hover, &:active { background: var(--bg); color: var(--ink); }
+
+    /* open: the panel's paper, at full width, reaching over the window's edge so the two read as one piece */
+    &[aria-selected="true"] {
+      background: var(--bg); color: var(--ink);
+      transform: none; clip-path: none;
+      box-shadow: -2px -2px 0 var(--bg), -2px 2px 0 var(--bg);
+      &::before { translate: none; }
+    }
+  }
+
+  .pane-title { margin: 0; padding: 12px 14px 4px; font: 700 12px var(--ui-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--ink); }
+}
+
+/* ===== copy and paste a look ===== */
+/* Alt-click an object copies its look (its settings, never its content); Ctrl+Alt-click (Cmd+Option on a Mac)
+   another injects it there. While the keys are held, the cursor over anything that takes part says what a click
+   will do: an eyedropper to copy, a syringe to inject, not-allowed when nothing is copied yet. Drawn dark on a white
+   outline so they show on any colour; the tip is the hotspot; the system's copy and crosshair where an svg cursor is
+   refused. From stop-motion-studio (src/design-system/colourCopy.ts), after the cardboard letters page. A page sets
+   data-copy-hover on what is under the pointer (the script keeps it in step with the keys, see the card). */
+:root {
+  --cursor-copy: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'24'%20height%3D'24'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cg%20stroke%3D'white'%20stroke-width%3D'4.5'%3E%3Cpath%20d%3D'm2%2022%201-1h3l9-9M3%2021v-3l9-9'%2F%3E%3Cpath%20d%3D'm15%206%203.4-3.4a2.1%202.1%200%201%201%203%203L18%209l.4.4a2.1%202.1%200%201%201-3%203l-3.8-3.8a2.1%202.1%200%201%201%203-3l.4.4Z'%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D'%231f1c19'%20stroke-width%3D'2'%3E%3Cpath%20d%3D'm2%2022%201-1h3l9-9M3%2021v-3l9-9'%2F%3E%3Cpath%20fill%3D'%231f1c19'%20d%3D'm15%206%203.4-3.4a2.1%202.1%200%201%201%203%203L18%209l.4.4a2.1%202.1%200%201%201-3%203l-3.8-3.8a2.1%202.1%200%201%201%203-3l.4.4Z'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 2 22, copy;
+  --cursor-paste: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'24'%20height%3D'24'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20stroke%3D'white'%20stroke-width%3D'4.5'%20d%3D'M18%202l4%204M17%207l3-3M19%209%208.7%2019.3c-1%201-2.5%201-3.4%200l-.6-.6c-1-1-1-2.5%200-3.4L15%205M9%2011l4%204M5%2019l-3%203M14%204l6%206'%2F%3E%3Cpath%20fill%3D'%231f1c19'%20d%3D'M9%2011%204.7%2015.3c-1%201-1%202.4%200%203.4l.6.6c1%201%202.4%201%203.4%200L13%2015Z'%2F%3E%3Cpath%20stroke%3D'%231f1c19'%20stroke-width%3D'2'%20d%3D'M18%202l4%204M17%207l3-3M19%209%208.7%2019.3c-1%201-2.5%201-3.4%200l-.6-.6c-1-1-1-2.5%200-3.4L15%205M9%2011l4%204M5%2019l-3%203M14%204l6%206'%2F%3E%3C%2Fsvg%3E") 2 22, crosshair;
+}
+[data-copy-hover="copy"], [data-copy-hover="copy"] * { cursor: var(--cursor-copy) !important; }
+[data-copy-hover="paste"], [data-copy-hover="paste"] * { cursor: var(--cursor-paste) !important; }
+[data-copy-hover="blocked"], [data-copy-hover="blocked"] * { cursor: not-allowed !important; }

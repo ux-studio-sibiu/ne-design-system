@@ -1,0 +1,371 @@
+{
+  "about": "The panel design system's inventory: every component index.html shows, with how to spot it in a repo. The design-system-audit skill reads this. Keep it in step with index.html: a component added there gets an entry here, same id as its card.",
+  "files": {
+    "copy-in": [
+      "css/tokens.css",
+      "css/panel.css",
+      "css/controls.css",
+      "css/components.css",
+      "css/tooltip.css",
+      "js/panel-window.js",
+      "js/fine-tune.js",
+      "js/fold.js",
+      "js/tabs.js",
+      "js/popover.js",
+      "js/tooltip.js",
+      "patterns/diagonal.svg"
+    ],
+    "studio": [
+      "css/panel.css",
+      "css/controls.css"
+    ],
+    "note": "A page copies these into its own folder (vendor/ or shared/), never links out with ../../. specimen.css is the specimen page's own layout, not part of the system."
+  },
+  "tokens": [
+    "--panel",
+    "--panel-max",
+    "--panel-gap",
+    "--lbl",
+    "--ctl",
+    "--bg",
+    "--ink",
+    "--muted",
+    "--faint",
+    "--wash",
+    "--warn",
+    "--tier-busy",
+    "--tier-high",
+    "--ui-mono",
+    "--ui-sans"
+  ],
+  "marks": [
+    "undo",
+    "redo",
+    "save",
+    "copy",
+    "minus",
+    "plus",
+    "info",
+    "expand",
+    "upload",
+    "refresh",
+    "randomize",
+    "trash",
+    "image-clear",
+    "layout-clear",
+    "shape-circle",
+    "shape-square",
+    "shape-diamond",
+    "shape-ring",
+    "shape-cross",
+    "tool-select",
+    "tool-line",
+    "tool-rect",
+    "tool-circle",
+    "tool-polygon",
+    "tool-text",
+    "tool-trim",
+    "eye",
+    "eye-off",
+    "settings",
+    "download",
+    "db-export",
+    "star",
+    "cloud",
+    "lock",
+    "unlock",
+    "close"
+  ],
+  "components": [
+    {
+      "id": "window",
+      "name": "Window",
+      "detect": [
+        ".panel",
+        "class=\"panel\"",
+        "panel-window.js",
+        "#panelShow"
+      ],
+      "rule": "the studio panel, 2px black edge, 2px white ring outside, hatch shadow outside the ring; dragged by the titlebar, minimised to a button; 320px wide (--panel) unless the page widens it in its own CSS for crowded rows (randomize-studio: 356px, rows with a colour, a slider, a value and the fine-tune pair)"
+    },
+    {
+      "id": "titlebar",
+      "name": "Titlebar",
+      "detect": [
+        ".phead",
+        "class=\"phead\"",
+        "#kitClose",
+        "data-mark=\"close\""
+      ],
+      "rule": "no title text; info first, page actions, then reset and save (only on a page that keeps a look for good), copy, minimize, and close (data-mark=\"close\") last on a panel laid over someone else's page (an overlay kit), which puts that page back; action buttons flash inverted ~900 ms (is-copied, is-saved, is-reset); disabled dims"
+    },
+    {
+      "id": "help",
+      "name": "Info sheet",
+      "detect": [
+        ".infobtn",
+        "class=\"help\""
+      ],
+      "rule": "a floating card hung 8px under the info button, over the body (absolute, nothing moves): a title line, then what mouse and keys do in this view, one per row, square bullets, thin lines between rows; shut by default; 2px ink edge and white ring, no hatch shadow; the button, Escape or a click outside shuts it"
+    },
+    {
+      "id": "side-tabs",
+      "name": "Side tabs",
+      "detect": [
+        ".side-tab"
+      ],
+      "rule": "a panel with several views: icon tabs out of the window's left edge, one per pane; the open one paper, full width, joined over the edge; the closed ones tucked under the window (narrower), in the wash, paper under the pointer; each pane titled"
+    },
+    {
+      "id": "section",
+      "name": "Section",
+      "detect": [
+        ".grp",
+        "class=\"grp\"",
+        "<h3"
+      ],
+      "rule": ".grp with h3; actions (dice, clear) at the right of the header"
+    },
+    {
+      "id": "dice",
+      "name": "Section dice",
+      "detect": [
+        "data-mark=\"randomize\"",
+        ".dice"
+      ],
+      "rule": "rolls only its section, within tasteful ranges, rare effects by chance, values snapped to the slider step"
+    },
+    {
+      "id": "mode-switch",
+      "name": "Mode switch",
+      "detect": [
+        ".toggle",
+        "role=\"switch\"",
+        ".knob",
+        ".when-on"
+      ],
+      "rule": "the section's title naming the current state, both names in one cell so the knob never moves"
+    },
+    {
+      "id": "folding",
+      "name": "Folding",
+      "detect": [
+        "fold.js",
+        "data-fold",
+        ".grp-body",
+        ".chev",
+        ".collapsed",
+        ".sub",
+        ".is-active"
+      ],
+      "rule": "every section folds: the chevron (7px, centred on the capitals) first in its header (left), the header the toggle and ink under the pointer (it does not lighten) (a mode switch's name folds too, only its knob flips it; buttons keep their clicks), contents in .grp-body; data-fold-shut keeps a section shut until opened; the shut ones are kept for the tab; sub-groups sit indented 18px under their section (.panel .sub margin-left) and fold the same way, a dot when one is in use"
+    },
+    {
+      "id": "slider",
+      "name": "Slider row",
+      "detect": [
+        ".row",
+        "type=\"range\"",
+        "<output"
+      ],
+      "rule": "label, range, output; handlers find the output with closest('.row'); the range is a 2px ink line with a solid block (controls.css)"
+    },
+    {
+      "id": "fine-tune",
+      "name": "Fine tuning",
+      "detect": [
+        ".nudge-pair",
+        "fine-tune.js",
+        ".is-tuning"
+      ],
+      "rule": "stacked ▲ / ▼ after the value, shown only once the value is clicked (one row at a time, a wash on it), room kept while hidden; one step per press, Shift ten, hold repeats (400 ms, then 50 ms), wheel nudges, clamped; Esc or a click away hides; fires a bubbling input event; a slider with no value shows them always"
+    },
+    {
+      "id": "fields",
+      "name": "Fields",
+      "detect": [
+        "type=\"color\"",
+        "type=\"checkbox\"",
+        "type=\"text\"",
+        ".name-field",
+        "<textarea"
+      ],
+      "rule": "same row as sliders; a text field and its save button are one control; several lines (typed text) is a textarea with the text field look, resizing down only; a colour and its opacity share one row (the well, then the slider and its value, no second label, the slider's aria-label says Opacity)"
+    },
+    {
+      "id": "chips",
+      "name": "Chips",
+      "detect": [
+        ".chips",
+        "class=\"chips",
+        ".pill-tabs",
+        ".radios",
+        "class=\"radios"
+      ],
+      "rule": "one of several, never a select; hollow ink outline and text until picked, wash on hover, solid ink when picked; as tabs (.pill-tabs), equal widths, picking which option set shows below, the others hidden in place; a chip with a value of its own (solid tone: one colour) has its control right after the chips, unlabelled; the studio's segmented .radios are the old form of the same choice: use chips"
+    },
+    {
+      "id": "icon-chips",
+      "name": "Icon chips",
+      "detect": [
+        ".shape-chips",
+        ".tool-chips",
+        ".visually-hidden",
+        ".tool-name"
+      ],
+      "rule": "a choice of shapes or tools is drawn as marks, the name hidden for screen readers and in the title"
+    },
+    {
+      "id": "dropdowns",
+      "name": "Dropdowns",
+      "detect": [
+        "<select",
+        ".multi-pick",
+        "<details"
+      ],
+      "rule": "select only for a long single list; several at once is the multi-pick, its list a floating card (same as the info sheet) 8px under the field, left edges lined up, one row per item with thin lines between, flipping above ([data-flip=up]) when there is no room below; Escape or a click outside shuts it"
+    },
+    {
+      "id": "buttons",
+      "name": "Buttons",
+      "detect": [
+        ".btnrow",
+        ".uploadbtn",
+        "data-mark="
+      ],
+      "rule": "mark first, text after, a 2px ink border like the titlebar buttons; icon buttons take the 2px border too, in the titlebar and in a section's header; upload is a label round a hidden file input beside the back-to-default; disabled goes quiet and refuses"
+    },
+    {
+      "id": "layer-buttons",
+      "name": "Eye and lock",
+      "detect": [
+        ".eyebtn",
+        ".lockbtn",
+        "data-vis",
+        "data-lock"
+      ],
+      "rule": "in a layer's header after its name, before the dice: the eye shows or hides the layer (eye-off and faint when hidden), the lock holds it through a re-roll (lock mark, inverted when held); aria-pressed is the state and draws it; the title says what the next press does"
+    },
+    {
+      "id": "anchor-grid",
+      "name": "Anchor grid",
+      "detect": [
+        ".anchorgrid"
+      ],
+      "rule": "nine squares in the shape of the window or box, the point a position is measured from; the picked one filled (aria-pressed), no frame; last in its group"
+    },
+    {
+      "id": "hint",
+      "name": "Hint line",
+      "detect": [
+        ".hint",
+        "class=\"hint"
+      ],
+      "rule": "a muted sans note under the controls (a credit, a catch, what just happened); empty, it takes no room"
+    },
+    {
+      "id": "tooltip",
+      "name": "Hover card",
+      "detect": [
+        "tooltip.js",
+        "tooltip.css",
+        ".nsc-tipcard",
+        "data-plain-title"
+      ],
+      "rule": "every title shows at once as a card at the pointer (paper, 2px ink edge, the sans), read by delegation; line breaks make a heading and the rest; data-plain-title keeps the browser's own"
+    },
+    {
+      "id": "copy-look",
+      "name": "Copy a look",
+      "detect": [
+        "altKey",
+        "data-copy-hover",
+        "--cursor-copy",
+        "--cursor-paste",
+        "colourCopy",
+        "copyLook",
+        "pasteLook"
+      ],
+      "rule": "Alt+click copies an object's look (its settings, not its content), Ctrl+Alt+click (Cmd+Option) injects it into another as one undo step; Shift held is the page's own click; while the keys are held the cursor over what takes part says it, on key down and up: an eyedropper (copy), a syringe (inject), not-allowed with nothing copied; dark on a white outline, tip as hotspot, system copy / crosshair fallback; a short note says what happened; contextmenu also pastes (Mac Ctrl+Option-click); Alt keyup after a copy is prevented (browser menu bar)"
+    },
+    {
+      "id": "image-picker",
+      "name": "Image picker",
+      "detect": [
+        ".image-picker",
+        ".image-tile",
+        ".action-tile",
+        ".upload-tile",
+        ".random-tile"
+      ],
+      "rule": "square tiles filling the row (auto-fit columns), each a preset that sets every control (image or text and its look; a text tile shows its words; a second look on a shown image draws its tile from the look, lookThumb), one of them the default look (its values are the panel defaults), the user photo's own tile after them, the last two dotted action tiles: Random image (picsum.photos /seed/, comes in as an upload) then Upload image; picked one framed, credits in the title"
+    },
+    {
+      "id": "image-preview",
+      "name": "Image preview",
+      "detect": [
+        ".image-preview"
+      ],
+      "rule": "the photo in use, the section's width, its own proportions, above the image buttons"
+    },
+    {
+      "id": "pill-tabs",
+      "name": "Pill tabs",
+      "detect": [
+        ".pill-tabs",
+        ".tab-set",
+        ".tabs",
+        "class=\"tabs",
+        "role=\"tablist\""
+      ],
+      "rule": "a section with a few option sets (two to four): a bar of touching equal-width pills picks which set shows below (only its rows on the page, the others hidden); solid ink for the open one, wash on hover, 30px clear above and below; more sets than that is the side tabs; the studio's underlined .tabs (role=tab) are the old form: use pill tabs"
+    },
+    {
+      "id": "thumb-list",
+      "name": "Saved thumbnails",
+      "detect": [
+        ".thumb-list",
+        ".thumb-load"
+      ],
+      "rule": "small tiles, current framed, trash on hover, armed tile turns warning red"
+    },
+    {
+      "id": "templates",
+      "name": "Templates",
+      "detect": [
+        ".template-list",
+        ".template-row",
+        ".row-load"
+      ],
+      "rule": "bordered list newest first, picked row inverted with its trash, armed row red with explicit text, name field + save below"
+    },
+    {
+      "id": "patterns",
+      "name": "Pattern grid",
+      "detect": [
+        ".pat-grid",
+        ".pattern-grid",
+        "data-pattern"
+      ],
+      "rule": "studio tile grid, a struck-through none tile, picked framed, its name below"
+    },
+    {
+      "id": "persistence",
+      "name": "Persistence",
+      "detect": [
+        "sessionStorage",
+        "localStorage",
+        "indexedDB",
+        "saved-ui.js",
+        "saved-image.js"
+      ],
+      "rule": "the asset in IndexedDB, control values per tab (sessionStorage), saved settings for good (localStorage); stored looks carry the defaults they were made under"
+    }
+  ],
+  "open-decisions": [
+    "Reset and undo share the undo arrow (interactive-particles uses it for reset, cubism for undo). A page with both needs a distinct reset mark.",
+    "Titlebar contents differ: interactive-particles has reset, save, copy, minimize; cubism has info, undo, redo, layout, copy, minimize and no reset or save.",
+    "Settled 2026-12-02: underlined .tabs and segmented .radios are retired in favour of pill tabs and chips; randomize-studio still uses both (its Dynamic SVG layer, top menu and CTA rows).",
+    "Settled 2026-12-02: --panel stays 320px in tokens.css; a page may widen it in its own CSS, after tokens.css (randomize-studio and its kits: 356px)."
+  ]
+}
