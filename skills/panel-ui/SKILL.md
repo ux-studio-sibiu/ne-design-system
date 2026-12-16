@@ -1,8 +1,8 @@
 ---
 name: panel-ui
 description: >-
-  Build or change the floating control panel on a casedeschise prototype the way the panel design system
-  (casedeschise/design-system/) defines it: which files to copy in, which component for which job (sliders with
+  Build or change the floating control panel on a workspace prototype the way the panel design system
+  (D:/dev/design-system/) defines it: which files to copy in, which component for which job (sliders with
   fine tuning, chips, icon chips, mode switches, folding groups, image picker, templates, saved thumbnails,
   dropdowns, buttons, pill tabs, side tabs, the info card), the titlebar and its order, icons, naming and persistence. Use whenever a
   page gets a panel or a new control, button, icon or section on one, or when the user says a control should look
@@ -11,7 +11,7 @@ description: >-
 
 # Panel UI, from the design system
 
-The design system in `casedeschise/design-system/` is the source of truth: `index.html` shows every component
+The design system in `D:\dev\design-system\` is the source of truth: `index.html` shows every component
 live, `components.json` lists them, `css/` and `js/` are the files to copy. Open the specimen card for a component
 before building it, and copy its markup. When a page needs something the system doesn't have, build it in the
 system's terms (tokens, marks, hairlines, ink) and say it should be added to the system (the
@@ -21,17 +21,18 @@ system's terms (tokens, marks, hairlines, ink) and say it should be added to the
 
 - Copy into the page's own folder, never link out with `../../`: `css/tokens.css`, `css/panel.css`,
   `css/controls.css`, `css/components.css`, `js/panel-window.js`, `js/fine-tune.js`, `js/fold.js`, `js/tabs.js` (if it has tabs), `js/popover.js` (if it has an
-  info card or a multi-pick), `patterns/diagonal.svg` (keep
+  info card or a multi-pick), `js/filters.js` (if it has filter pills), `css/tooltip.css` and `js/tooltip.js` (the hover card), `patterns/diagonal.svg` (keep
   the `css/` and `patterns/` folders side by side: panel.css reads the hatch at `../patterns/diagonal.svg`).
-- Load the CSS in that order, the page's own CSS last. The page's own marks and layout go in its own CSS, never
+- Load the CSS in this order: tokens, panel, controls, components, tooltip, the page's own last. The page's own marks and layout go in its own CSS, never
   into the copied files.
-- Never a new panel look or palette: paper, ink, `--muted`, `--faint`, `--wash`, `--warn` and the budget tiers.
+- Never a new panel look or palette: paper, ink, `--muted`, `--faint`, `--wash`. No warning colour.
 
 ## Which component for which job
 
 | The page needs | Use (specimen card) |
 |---|---|
 | a number in a range | slider row, with fine tuning (`#slider`) |
+| filtering a list, from a dark surface outside a panel | filter pills (`#filter-pills`): `.filters`, several on at once; hover brightens the background only, never the border; `filterPills(root, onChange)` from `js/filters.js` |
 | one of a few options | hollow chips (`#chips`) |
 | which of a section's option sets shows | pill tabs, the others hidden in place (`#pill-tabs`) |
 | one of a few shapes or tools | icon chips: marks, names hidden (`#icon-chips`) |
@@ -115,7 +116,7 @@ system's terms (tokens, marks, hairlines, ink) and say it should be added to the
   its knob flips it; the chevron takes the keyboard). Rarely used sections
   start shut (`data-fold-shut`); which are shut is kept for the tab.
 - **Mode switch:** the title names the current state, both names in one grid cell so the knob never moves; a real
-  `checkbox role="switch"` inside the label.
+  `checkbox role="switch"` inside the label. No hover effect; a disabled checkbox draws it faint.
 - **Image picker:** each tile is a preset: its image and the panel values it opens with (values left out take the
   defaults); a preset sets every control, so picking one never leaves a value from the last; one preset is the
   page's default look (`DEFAULT_PRESET`): its values become the panel's defaults and the effect's starting options,
@@ -126,22 +127,22 @@ system's terms (tokens, marks, hairlines, ink) and say it should be added to the
   brought in as an upload: the photo tile shows it, each roll replacing it, and is the picked one; the action tiles
   themselves never take the frame, only a keyboard ring), then **Upload image**; the tiles stretch square to fill the row; the picked tile is a radio, so it is
   remembered with the panel; credits in the tile's `title`.
-- **Deleting** (a template, a saved thumbnail) arms on the first click: the row or tile turns `--warn` red and says
+- **Deleting** (a template, a saved thumbnail) arms on the first click: the row turns solid ink (a tile gets an ink outline and a solid trash) and says
   what the next click does; a second click within a few seconds deletes.
 - **Icons:** reuse a mark first (`tokens.css`, `components.css`, the specimen's icon sheet), then other pages, then
   `icons/js/icons-data.js`. A new one is a 20 x 20 path in a data URI, a mask in `currentColor`:
   `[data-mark="name"] { --mark: url("data:image/svg+xml,...") }`, with a comment saying where it came from. Small
   glyphs that aren't icons (the fine-tune triangles) are CSS shapes, not characters.
-- **Copy a look:** where objects on the stage have settings worth repeating (walls, text blocks, colour tokens,
-  layers), **Alt+click** one copies its look (its settings, never its content) and **Ctrl+Alt+click** (Cmd+Option on
-  a Mac) another injects it there, one undo step on that object; Shift held is the page's own click. While the keys
+- **Copy object properties:** where objects on the stage have settings worth repeating (walls, text blocks, colour tokens,
+  layers), **Alt+click** one copies its properties (its settings, never its content) and **Ctrl+Alt+click** (Cmd+Option on
+  a Mac) another injects them there, one undo step on that object; Shift held is the page's own click. While the keys
   are held, the cursor over what takes part says what a click does, updated on key down and up, not only on a move:
   `--cursor-copy` (an eyedropper), `--cursor-paste` (a syringe), `not-allowed` when nothing is copied yet; set
   `data-copy-hover="copy" | "paste" | "blocked"` on the element under the pointer (`css/components.css`). Both
   cursors are dark on a white outline, tip as hotspot, the system's `copy` / `crosshair` as fallback (from
   stop-motion-studio's `colourCopy.ts`). A short note (the stage badge) says what was copied or injected, or "Nothing
   copied yet". Ctrl+Option-click on a Mac is a right-click: paste from `contextmenu` too. After an Alt-click, the Alt
-  keyup is `preventDefault`ed so the browser's menu bar doesn't take the keyboard. The specimen's "Copy a look" card
+  keyup is `preventDefault`ed so the browser's menu bar doesn't take the keyboard. The specimen's "Copy object properties" card
   has the whole script.
 - **Naming:** short and accurate, at most ~20 letters; name what the user gets or the state it's in, never the
   mechanism; a toggling label shows the current state.

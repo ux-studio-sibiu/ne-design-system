@@ -18,29 +18,230 @@
 </head>
 <body>
   <header class="specimen-head">
-    <h1>Panel design system</h1>
-    <p>The source of truth for the floating control panel the casedeschise prototypes use: the randomize-studio panel
-      plus what the effects-collection pages added to it. Every component below is live. Its rule, and where it lives
-      today, sit above it; <code>components.json</code> lists them for the audit skill, <code>README.md</code> says
-      how a page takes them in.</p>
-  </header>
+   <div class="specimen-head-inner">
+    <div class="specimen-head-text">
+      <h1>Panel design system</h1>
+      <p>The source of truth for the floating control panel the workspace prototypes use: the randomize-studio panel
+        plus what the effects-collection pages added to it. Every component below is live. Its rule, and where it lives
+        today, sit above it; <code>components.json</code> lists them for the audit skill, <code>README.md</code> says
+        how a page takes them in.</p>
 
-  <nav class="specimen-nav" aria-label="Components">
-    <button type="button" data-filter="tokens">tokens</button><button type="button" data-filter="icons">icons</button><button type="button" data-filter="window">window</button><button type="button" data-filter="titlebar">titlebar</button>
-    <button type="button" data-filter="help">info sheet</button><button type="button" data-filter="side-tabs">side tabs</button><button type="button" data-filter="section">section</button><button type="button" data-filter="mode-switch">mode switch</button>
-    <button type="button" data-filter="folding">folding</button><button type="button" data-filter="slider">slider row</button><button type="button" data-filter="fine-tune">fine tuning</button><button type="button" data-filter="fields">fields</button><button type="button" data-filter="chips">chips</button>
-    <button type="button" data-filter="icon-chips">icon chips</button><button type="button" data-filter="dropdowns">dropdowns</button><button type="button" data-filter="buttons">buttons</button>
-    <button type="button" data-filter="layer-buttons">eye and lock</button><button type="button" data-filter="anchor-grid">anchor grid</button><button type="button" data-filter="hint">hint line</button><button type="button" data-filter="tooltip">hover card</button>
-    <button type="button" data-filter="copy-look">copy a look</button><button type="button" data-filter="image-picker">image picker</button><button type="button" data-filter="pill-tabs">pill tabs</button><button type="button" data-filter="thumb-list">saved thumbs</button><button type="button" data-filter="templates">templates</button>
-    <button type="button" data-filter="patterns">pattern grid</button>
-    <button type="button" class="clear-filters" data-filter-clear hidden><span class="clear-icon" aria-hidden="true"></span>clear filters</button>
-  </nav>
+
+      <nav class="specimen-nav filters" aria-label="Components">
+        <div class="filter-group">
+          <button type="button" class="group-name" data-filter-group>foundations</button>
+          <div class="group-pills">
+            <button type="button" data-filter="tokens">tokens</button><button type="button" data-filter="icons">icons</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <button type="button" class="group-name" data-filter-group>layout</button>
+          <div class="group-pills">
+            <button type="button" data-filter="window">window</button><button type="button" data-filter="titlebar">titlebar</button><button type="button" data-filter="section">section</button><button type="button" data-filter="folding">folding</button><button type="button" data-filter="side-tabs">side tabs</button><button type="button" data-filter="pill-tabs">pill tabs</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <button type="button" class="group-name" data-filter-group>controls</button>
+          <div class="group-pills">
+            <button type="button" data-filter="slider">slider row</button><button type="button" data-filter="fine-tune">fine tuning</button><button type="button" data-filter="fields">fields</button><button type="button" data-filter="chips">chips</button><button type="button" data-filter="icon-chips">icon chips</button>
+            <button type="button" data-filter="dropdowns">dropdowns</button><button type="button" data-filter="buttons">buttons</button><button type="button" data-filter="mode-switch">mode switch</button><button type="button" data-filter="dice">section dice</button><button type="button" data-filter="layer-buttons">eye and lock</button><button type="button" data-filter="anchor-grid">anchor grid</button><button type="button" data-filter="filter-pills">filter pills</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <button type="button" class="group-name" data-filter-group>presets and media</button>
+          <div class="group-pills">
+            <button type="button" data-filter="image-preview">image preview</button><button type="button" data-filter="image-picker">image picker</button><button type="button" data-filter="patterns">pattern grid</button><button type="button" data-filter="thumb-list">saved thumbs</button><button type="button" data-filter="templates">templates</button><button type="button" data-filter="copy-look">copy object properties</button><button type="button" data-filter="persistence">persistence</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <button type="button" class="group-name" data-filter-group>help</button>
+          <div class="group-pills">
+            <button type="button" data-filter="help">info sheet</button><button type="button" data-filter="tooltip">hover card</button><button type="button" data-filter="hint">hint line</button>
+          </div>
+        </div>
+        <button type="button" class="clear-filters" data-filter-clear hidden><span class="clear-icon" aria-hidden="true"></span>clear filters</button>
+      </nav>
+    </div>
+
+    <!-- discovery-museum's own panel, copied here to show how a consuming page can look, not to document or test
+         anything: it carries no audit entry and no rule/source line the way a real specimen does. It's live (the
+         same side-tabs/fineTune/etc. helpers below wire it up) so it can be clicked through like the real thing. -->
+    <div class="specimen-head-mock">
+      <div class="panel has-side-tabs" style="--side-tab-count: 4" role="group" aria-label="Example panel from discovery-museum">
+        <div class="side-tabs" role="tablist" aria-orientation="vertical" aria-label="Discovery-museum panel">
+          <button type="button" role="tab" class="side-tab" id="mock-tab-brush" data-mark="brush" aria-controls="mock-pane-brush" aria-selected="true" aria-label="Brush" title="Brush"></button>
+          <button type="button" role="tab" class="side-tab" id="mock-tab-zones" data-mark="tool-polygon" aria-controls="mock-pane-zones" aria-selected="false" tabindex="-1" aria-label="Zones" title="Zones"></button>
+          <button type="button" role="tab" class="side-tab" id="mock-tab-compose" data-mark="compose" aria-controls="mock-pane-compose" aria-selected="false" tabindex="-1" aria-label="Compose" title="Compose"></button>
+          <button type="button" role="tab" class="side-tab" id="mock-tab-people" data-mark="person" aria-controls="mock-pane-people" aria-selected="false" tabindex="-1" aria-label="People" title="People"></button>
+        </div>
+        <div class="phead">
+          <div class="room-stepper">
+            <button type="button" class="iconbtn" data-mark="prev" aria-label="Previous room"></button>
+            <span class="room-number">01</span>
+            <button type="button" class="iconbtn" data-mark="next" aria-label="Next room"></button>
+          </div>
+          <span class="spacer"></span>
+          <button type="button" class="iconbtn" data-mark="copy" aria-label="Copy"></button>
+          <button type="button" class="iconbtn" data-mark="minus" aria-label="Minimize"></button>
+        </div>
+        <div class="pbody">
+          <div class="pane" id="mock-pane-brush" role="tabpanel" aria-labelledby="mock-tab-brush">
+            <div class="grp">
+              <h3>Brush<button type="button" class="iconbtn" data-mark="undo" aria-label="Undo stroke" disabled></button><button type="button" class="iconbtn" data-mark="redo" aria-label="Redo stroke" disabled></button><button type="button" class="iconbtn" data-mark="trash" aria-label="Clear the walls"></button></h3>
+              <div class="grp-body">
+                <div class="row"><label>size</label><input type="range" min="10" max="600" step="1" value="230"><output>230</output></div>
+                <div class="row"><label>flow</label><input type="range" min="0.01" max="1" step="0.01" value="0.39"><output>0.39</output></div>
+                <div class="row"><label>softness</label><input type="range" min="0" max="1" step="0.01" value="0.7"><output>0.70</output></div>
+                <div class="row"><label>spacing</label><input type="range" min="0.02" max="1.5" step="0.01" value="0.22"><output>0.22</output></div>
+                <div class="row"><label>scatter</label><input type="range" min="0" max="1" step="0.01" value="0.15"><output>0.15</output></div>
+              </div>
+            </div>
+            <div class="grp">
+              <h3>Tip</h3>
+              <div class="grp-body">
+                <div class="row"><label>shape</label><div class="chips shape-chips">
+                  <label data-mark="shape-circle" title="round"><input type="radio" name="mock_tip" checked><span class="visually-hidden">round</span></label>
+                  <label data-mark="shape-square" title="square"><input type="radio" name="mock_tip"><span class="visually-hidden">square</span></label>
+                  <label data-mark="shape-diamond" title="diamond"><input type="radio" name="mock_tip"><span class="visually-hidden">diamond</span></label>
+                  <label data-mark="shape-ring" title="ring"><input type="radio" name="mock_tip"><span class="visually-hidden">ring</span></label>
+                </div></div>
+                <div class="row"><label>mode</label><div class="chips"><label><input type="radio" name="mock_mode" checked>paint</label><label><input type="radio" name="mock_mode">erase</label></div></div>
+                <div class="row"><label>colour</label><input type="color" value="#e0261d" aria-label="Brush colour"><input type="range" min="0" max="1" step="0.01" value="1" aria-label="Opacity"><output>1.00</output></div>
+              </div>
+            </div>
+            <div class="grp">
+              <h3>Texture</h3>
+              <div class="grp-body">
+                <div class="pat-grid pattern-grid">
+                  <button type="button" data-pattern="" aria-label="No pattern"></button>
+                  <button type="button" data-pattern="diagonal" aria-pressed="true" style="background-image: url('patterns/diagonal.svg')" aria-label="diagonal"></button>
+                  <button type="button" data-pattern="dots" style="background-image: radial-gradient(#000 1.2px, transparent 1.4px); background-size: 6px 6px" aria-label="dots"></button>
+                  <button type="button" data-pattern="grid" style="background-image: linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px); background-size: 6px 6px" aria-label="grid"></button>
+                </div>
+                <div class="pat-current">diagonal</div>
+              </div>
+            </div>
+          </div>
+          <div class="pane" id="mock-pane-zones" role="tabpanel" aria-labelledby="mock-tab-zones" hidden>
+            <div class="grp">
+              <h3>Zones<button type="button" class="iconbtn" data-mark="compose" aria-label="Compose the walls"></button></h3>
+              <div class="grp-body">
+                <div class="row"><label>zoom</label><input type="range" min="0.25" max="1.5" step="0.01" value="1"><output>1.00</output></div>
+                <div class="thumb-list">
+                  <div class="thumb is-current"><button type="button" class="thumb-load" aria-label="Load"><canvas width="64" height="40" data-specimen-layout></canvas></button><button type="button" class="row-action" data-mark="trash" aria-label="Delete"></button></div>
+                  <div class="thumb"><button type="button" class="thumb-load" aria-label="Load"><canvas width="64" height="40" data-specimen-layout></canvas></button><button type="button" class="row-action" data-mark="trash" aria-label="Delete"></button></div>
+                  <div class="thumb"><button type="button" class="thumb-load" aria-label="Load"><canvas width="64" height="40" data-specimen-layout></canvas></button><button type="button" class="row-action" data-mark="trash" aria-label="Delete"></button></div>
+                </div>
+              </div>
+            </div>
+            <div class="grp">
+              <h3>Edge</h3>
+              <div class="grp-body">
+                <div class="row"><label>padding</label><input type="range" min="0" max="0.1" step="0.002" value="0"><output>0.000</output></div>
+                <div class="row"><label>soft edge</label><input type="range" min="0" max="0.2" step="0.005" value="0.04"><output>0.040</output></div>
+                <div class="row"><label>blend</label><select><option>normal</option><option>multiply</option><option>screen</option></select></div>
+              </div>
+            </div>
+            <div class="grp">
+              <h3>Layers</h3>
+              <div class="grp-body">
+                <div class="sub"><h4>Walls
+                  <button type="button" class="eyebtn" aria-pressed="true" title="Hide the walls" aria-label="Shown"></button>
+                  <button type="button" class="lockbtn" aria-pressed="false" title="Lock during randomize" aria-label="Lock"></button></h4></div>
+                <div class="sub"><h4>Floor
+                  <button type="button" class="eyebtn" aria-pressed="false" title="Show the floor" aria-label="Hidden"></button>
+                  <button type="button" class="lockbtn" aria-pressed="true" title="Unlock" aria-label="Locked"></button></h4></div>
+              </div>
+            </div>
+            <div class="grp">
+              <h3>Export</h3>
+              <div class="grp-body">
+                <div class="row"><label>name</label><span class="name-field"><input type="text" placeholder="new room" aria-label="Room name"><button type="button" class="iconbtn" data-mark="save" aria-label="Save room"></button></span></div>
+                <div class="btnrow"><label class="uploadbtn" data-mark="upload">Upload plan<input type="file" accept="image/*" hidden></label><button type="button" data-mark="refresh">Reset</button></div>
+              </div>
+            </div>
+          </div>
+          <div class="pane" id="mock-pane-compose" role="tabpanel" aria-labelledby="mock-tab-compose" hidden>
+            <div class="grp">
+              <h3>Variants<button type="button" class="iconbtn" data-mark="plus" aria-label="Add a variant"></button></h3>
+              <div class="grp-body">
+                <div class="thumb-list">
+                  <div class="thumb is-current"><button type="button" class="thumb-load" aria-label="Load"><canvas width="64" height="40" data-specimen-layout></canvas></button><button type="button" class="row-action" data-mark="trash" aria-label="Delete"></button></div>
+                  <div class="thumb"><button type="button" class="thumb-load" aria-label="Load"><canvas width="64" height="40" data-specimen-layout></canvas></button><button type="button" class="row-action" data-mark="trash" aria-label="Delete"></button></div>
+                </div>
+              </div>
+            </div>
+            <div class="grp">
+              <h3>Add a picture</h3>
+              <div class="grp-body">
+                <div class="image-picker" role="radiogroup" aria-label="Image">
+                  <label class="image-tile" title="Painted brush strokes"><input type="radio" name="mock_img" checked><span class="thumb" style="background-image: url('img/painting-thumb.jpg')"></span></label>
+                  <button type="button" class="image-tile action-tile random-tile" data-mark="randomize" title="A random photo"><span class="tile-name">Random<br>image</span></button>
+                  <label class="image-tile action-tile upload-tile" data-mark="upload" title="Upload a photo"><input type="file" accept="image/*" hidden><span class="tile-name">Upload<br>image</span></label>
+                </div>
+              </div>
+            </div>
+            <div class="grp">
+              <h3>Item</h3>
+              <div class="grp-body">
+                <div class="row"><label>zoom</label><input type="range" min="1" max="4" step="0.01" value="1"><output>1.00</output></div>
+                <div class="row"><label>mount</label><select>
+                  <option>passe-partout</option><option>paper</option><option>plain</option><option>canvas</option>
+                </select></div>
+                <div class="row"><label>frame</label><input type="range" min="0" max="15" step="0.5" value="2"><output>2</output><input type="color" value="#1b1b1b" aria-label="Frame colour"></div>
+                <div class="row"><label>shadow</label><input type="range" min="0" max="1" step="0.05" value="0.5"><output>0.50</output></div>
+                <div class="row"><label for="mock-multiply">multiply</label><input id="mock-multiply" type="checkbox"></div>
+                <div class="row"><label for="mock-interactive">interactive</label><input id="mock-interactive" type="checkbox" checked></div>
+              </div>
+            </div>
+            <div class="grp">
+              <h3>Caption</h3>
+              <div class="grp-body">
+                <div class="row"><label>words</label><textarea rows="2" spellcheck="false" aria-label="Caption words">BAUHAUS
+room one</textarea></div>
+                <div class="row"><label>anchor</label><div class="anchorgrid" role="group" aria-label="Anchor">
+                  <button type="button" aria-pressed="false" aria-label="top left"></button><button type="button" aria-pressed="false" aria-label="top"></button><button type="button" aria-pressed="false" aria-label="top right"></button>
+                  <button type="button" aria-pressed="false" aria-label="left"></button><button type="button" aria-pressed="false" aria-label="centre"></button><button type="button" aria-pressed="false" aria-label="right"></button>
+                  <button type="button" aria-pressed="false" aria-label="bottom left"></button><button type="button" aria-pressed="true" aria-label="bottom"></button><button type="button" aria-pressed="false" aria-label="bottom right"></button>
+                </div><span></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="pane" id="mock-pane-people" role="tabpanel" aria-labelledby="mock-tab-people" hidden>
+            <div class="grp">
+              <h3>People<button type="button" class="iconbtn" data-mark="trash" aria-label="Remove all people"></button></h3>
+              <div class="grp-body">
+                <div class="thumb-list">
+                  <div class="thumb is-current"><button type="button" class="thumb-load" aria-label="Load"><canvas width="64" height="40" data-specimen-layout></canvas></button><button type="button" class="row-action" data-mark="trash" aria-label="Delete"></button></div>
+                  <div class="thumb"><button type="button" class="thumb-load" aria-label="Load"><canvas width="64" height="40" data-specimen-layout></canvas></button><button type="button" class="row-action" data-mark="trash" aria-label="Delete"></button></div>
+                </div>
+                <div class="row"><label>opacity</label><input type="range" min="0.1" max="1" step="0.01" value="1"><output>1.00</output></div>
+                <div class="row"><label>people every</label><input type="range" min="1" max="10" step="0.5" value="3"><output>3</output></div>
+                <div class="row"><label for="mock-eye-level">show eye level</label><input id="mock-eye-level" type="checkbox"></div>
+              </div>
+            </div>
+            <div class="grp">
+              <h3><label class="toggle"><input type="checkbox" role="switch" checked><span class="toggle-label"><span class="when-off">standing still</span><span class="when-on">walking about</span></span><span class="knob"></span></label></h3>
+              <div class="grp-body">
+                <div class="row"><label>pace</label><div class="chips"><label><input type="radio" name="mock_pace">slow</label><label><input type="radio" name="mock_pace" checked>normal</label><label><input type="radio" name="mock_pace">fast</label></div></div>
+                <div class="row"><label>path</label><select><option>wander</option><option>follow walls</option><option>stop at pictures</option></select></div>
+                <div class="row"><label>show</label><details class="multi-pick"><summary>adults, children</summary>
+                  <div class="menu"><label class="all"><input type="checkbox">all</label><label><input type="checkbox" checked>adults</label><label><input type="checkbox" checked>children</label><label><input type="checkbox">guides</label></div></details></div>
+                <div class="btnrow"><button type="button" class="primary" data-mark="plus">Add person</button><button type="button" data-mark="randomize">Shuffle</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+   </div>
+  </header>
 
   <main class="specimen-grid">
 
     <section class="specimen" id="tokens">
       <h2>Tokens</h2>
-      <p class="rule">Paper, ink and three greys; one warning red; the budget tiers. Never a new palette.</p>
+      <p class="rule">Paper, ink and three greys; warnings are ink, told apart by what they say. Never a new palette.</p>
       <p class="source"><code>css/tokens.css</code> · every page copies it</p>
       <div class="panel"><div class="pbody"><div class="grp">
         <ul class="swatches">
@@ -49,9 +250,6 @@
           <li><span class="chip-colour" style="background: var(--muted)"></span>--muted</li>
           <li><span class="chip-colour" style="background: var(--faint)"></span>--faint</li>
           <li><span class="chip-colour" style="background: var(--wash)"></span>--wash</li>
-          <li><span class="chip-colour" style="background: var(--warn)"></span>--warn</li>
-          <li><span class="chip-colour" style="background: var(--tier-busy)"></span>--tier-busy</li>
-          <li><span class="chip-colour" style="background: var(--tier-high)"></span>--tier-high</li>
         </ul>
       </div><div class="grp faces">
         <p style="font-family: var(--ui-mono)">JetBrains Mono · the panel, 11 px</p>
@@ -223,11 +421,13 @@
 
     <section class="specimen" id="mode-switch">
       <h2>Mode switch</h2>
-      <p class="rule">A switch that changes a section's mode IS its title, naming the current state, followed by the knob. Both names share one cell, so the knob never moves.</p>
+      <p class="rule">A switch that changes a section's mode IS its title, naming the current state, followed by the knob. Both names share one cell, so the knob never moves. No hover effect. Disabled, the title and knob go faint and refuse the click.</p>
       <p class="source">components.css .toggle · interactive-particles (light / dark particles), cubism</p>
       <div class="panel"><div class="pbody">
         <div class="grp"><h3><label class="toggle"><input type="checkbox" role="switch"><span class="toggle-label"><span class="when-off">light particles</span><span class="when-on">dark particles</span></span><span class="knob"></span></label></h3></div>
         <div class="grp"><h3><label class="toggle"><input type="checkbox" role="switch" checked><span class="toggle-label"><span class="when-off">shapes still</span><span class="when-on">shapes drifting</span></span><span class="knob"></span></label></h3></div>
+        <div class="grp"><h3><label class="toggle"><input type="checkbox" role="switch" disabled><span class="toggle-label"><span class="when-off">sound off</span><span class="when-on">sound on</span></span><span class="knob"></span></label></h3></div>
+        <div class="grp"><h3><label class="toggle"><input type="checkbox" role="switch" checked disabled><span class="toggle-label"><span class="when-off">grid hidden</span><span class="when-on">grid shown</span></span><span class="knob"></span></label></h3></div>
       </div></div>
     </section>
 
@@ -302,6 +502,19 @@
       </div></div></div>
     </section>
 
+    <section class="specimen" id="filter-pills">
+      <h2>Filter pills</h2>
+      <p class="rule">To filter a list from a dark surface, outside a panel: outlined pills, several on at once, none on shows all. Under the pointer the background brightens a little and the border does not change. On is solid white. A category name sits above its pills and toggles them all; the dashed clear button shows only while something is on.</p>
+      <p class="source">components.css .filters</p>
+      <div class="filters">
+        <div class="filter-group">
+          <button type="button" class="group-name" aria-pressed="false">shapes</button>
+          <div class="group-pills"><button type="button" class="is-active" aria-pressed="true">circle</button><button type="button" aria-pressed="false">square</button><button type="button" aria-pressed="false">triangle</button></div>
+        </div>
+        <button type="button" class="clear-filters"><span class="clear-icon" aria-hidden="true"></span>clear filters</button>
+      </div>
+    </section>
+
     <section class="specimen" id="chips">
       <h2>Chips</h2>
       <p class="rule">One of several: chips, never a select. Hollow with an ink outline and ink text until picked, a wash under the pointer, solid ink when picked. Never grey. As tabs (<code>.pill-tabs</code>), equal widths, they pick which of a section's option sets shows below them, the others hidden in place. A chip that needs a value of its own (solid: one colour for everything) has its control right after the chips, with no label.</p>
@@ -371,6 +584,18 @@
       </div></div></div>
     </section>
 
+    <section class="specimen" id="dice">
+      <h2>Section dice</h2>
+      <p class="rule">The dice in a section's header rolls only that section, within tasteful ranges, rare effects by chance, values snapped to the slider's step.</p>
+      <p class="source">controls.css .iconbtn · randomize-studio</p>
+      <div class="panel"><div class="pbody"><div class="grp">
+        <h3>Grain<button type="button" class="iconbtn" data-mark="randomize" title="Randomize this section" aria-label="Randomize"></button></h3>
+        <div class="row"><label>amount</label><input type="range" min="0" max="100" step="1" value="35"><output>35</output></div>
+        <div class="row"><label>size</label><input type="range" min="0.5" max="4" step="0.1" value="1.4"><output>1.4</output></div>
+        <div class="row"><label>contrast</label><input type="range" min="0" max="2" step="0.05" value="1"><output>1.00</output></div>
+      </div></div></div>
+    </section>
+
     <section class="specimen" id="layer-buttons">
       <h2>Eye and lock</h2>
       <p class="rule">A page built of layers puts two small buttons in each layer's header, after its name and before the dice: the eye shows or hides the layer (struck through and faint when hidden), the lock holds it through a re-roll (shut and inverted when held). <code>aria-pressed</code> is the state and draws it; the <code>title</code> says what the next press does.</p>
@@ -424,17 +649,28 @@
     </section>
 
     <section class="specimen" id="copy-look">
-      <h2>Copy a look</h2>
-      <p class="rule"><b>Alt+click</b> an object copies its look: its settings, never its content (a wall's background and edges, a text block's type, a colour token's value). <b>Ctrl+Alt+click</b> (Cmd+Option on a Mac) another injects that look into it, one undo step there. While the keys are held, the cursor over anything that takes part says what a click will do, on the spot when a key goes down or up: an <b>eyedropper</b> to copy, a <b>syringe</b> to inject, <b>not-allowed</b> with nothing copied yet. Dark on a white outline so they show on any colour, the tip the hotspot. A short note says what was copied or pasted. Ctrl+Option-click on a Mac arrives as a right-click, so paste listens to <code>contextmenu</code> too; Alt let go after a copy must not open the browser's menu bar (<code>preventDefault</code> on that keyup). Shift held is nobody's: the page's own click.</p>
+      <h2>Copy object properties</h2>
+      <p class="rule"><b>Alt+click</b> an object copies its properties: its settings, never its content (a wall's background and edges, a text block's type, a colour token's value). <b>Ctrl+Alt+click</b> (Cmd+Option on a Mac) another injects those properties into it, one undo step there. While the keys are held, the cursor over anything that takes part says what a click will do, on the spot when a key goes down or up: an <b>eyedropper</b> to copy, a <b>syringe</b> to inject, <b>not-allowed</b> with nothing copied yet. Dark on a white outline so they show on any colour, the tip the hotspot. A short note says what was copied or pasted. Ctrl+Option-click on a Mac arrives as a right-click, so paste listens to <code>contextmenu</code> too; Alt let go after a copy must not open the browser's menu bar (<code>preventDefault</code> on that keyup). Shift held is nobody's: the page's own click.</p>
       <p class="source">components.css --cursor-copy, --cursor-paste, [data-copy-hover] · stop-motion-studio colourCopy.ts (after the cardboard letters page) · randomize-studio type-kit, texture-kit · discovery-museum composer</p>
       <div class="panel"><div class="pbody"><div class="grp"><h3>Try it: Alt+click, then Ctrl+Alt+click</h3>
         <div class="copy-look-demo" data-specimen-copy>
-          <button type="button" style="background: #e0261d" aria-label="Red"></button>
-          <button type="button" style="background: #ffd400" aria-label="Yellow"></button>
-          <button type="button" style="background: #1a6eff" aria-label="Blue"></button>
-          <button type="button" style="background: #f4f1ea" aria-label="Paper"></button>
+          <button type="button" data-name="A" data-corners="square" data-edge="thick" data-fill="light"><span class="sample">A</span><span class="props"></span></button>
+          <button type="button" data-name="B" data-corners="round" data-edge="thin" data-fill="grey"><span class="sample">B</span><span class="props"></span></button>
+          <button type="button" data-name="C" data-corners="soft" data-edge="dashed" data-fill="dark"><span class="sample">C</span><span class="props"></span></button>
+          <button type="button" data-name="D" data-corners="square" data-edge="double" data-fill="white"><span class="sample">D</span><span class="props"></span></button>
         </div>
+        <p class="hint">The letter is the object's content and stays put. Its properties, listed under it, are what travel.</p>
         <p class="hint" data-specimen-copy-note>Nothing copied yet.</p>
+      </div></div></div>
+    </section>
+
+    <section class="specimen" id="image-preview">
+      <h2>Image preview</h2>
+      <p class="rule">The photo in use, above the image buttons: the section's width, its own proportions, nothing cropped.</p>
+      <p class="source">components.css .image-preview</p>
+      <div class="panel"><div class="pbody"><div class="grp"><h3>Photo</h3>
+        <img class="image-preview" alt="The painting in use: colourful brush strokes on paper" src="img/painting.jpg">
+        <div class="btnrow"><label class="uploadbtn" data-mark="upload">Upload photo<input type="file" accept="image/*" hidden></label><button type="button" data-mark="randomize">Random photo</button></div>
       </div></div></div>
     </section>
 
@@ -449,8 +685,7 @@
           <label class="image-tile" title="The Blue Marble, Apollo 17, NASA (public domain)"><input type="radio" name="s_img"><span class="thumb" style="background-image: url('data:image/jpeg;base64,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')"></span></label>
           <label class="image-tile" title="The Starry Night, Vincent van Gogh (public domain)"><input type="radio" name="s_img"><span class="thumb" style="background-image: url('data:image/jpeg;base64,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')"></span></label>
           <label class="image-tile" title="A square quilt"><input type="radio" name="s_img"><span class="thumb" style="background-image: url('data:image/jpeg;base64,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')"></span></label>
-          <label class="image-tile" title="SURE SHOT (text, Archivo Black)"><input type="radio" name="s_img"><span class="thumb" style="background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiI+PHJlY3Qgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiBmaWxsPSIjZmZkNDAwIi8+PHRleHQgeD0iNDgiIHk9IjQ1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJjaGl2byBCbGFjaywgQXJpYWwgQmxhY2ssIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjI1IiBmaWxsPSIjMDAwMDAwIj5TVVJFPC90ZXh0Pjx0ZXh0IHg9IjQ4IiB5PSI2OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyY2hpdm8gQmxhY2ssIEFyaWFsIEJsYWNrLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSIyNSIgZmlsbD0iIzAwMDAwMCI+U0hPVDwvdGV4dD48L3N2Zz4=')"></span></label>
-          <label class="image-tile" title="PIXEL (text, Archivo Black)"><input type="radio" name="s_img"><span class="thumb" style="background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiI+PHJlY3Qgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiBmaWxsPSIjZTAyNjFkIi8+PHRleHQgeD0iNDgiIHk9IjU3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJjaGl2byBCbGFjaywgQXJpYWwgQmxhY2ssIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjI1IiBmaWxsPSIjZmZmZmZmIj5QSVhFTDwvdGV4dD48L3N2Zz4=')"></span></label>
+          <label class="image-tile" title="Painted brush strokes"><input type="radio" name="s_img"><span class="thumb" style="background-image: url('img/painting-thumb.jpg')"></span></label>
           <button type="button" class="image-tile action-tile random-tile" data-mark="randomize" title="A random photo from picsum.photos"><span class="tile-name">Random<br>image</span></button>
           <label class="image-tile action-tile upload-tile" data-mark="upload" title="Upload a photo"><input type="file" accept="image/*" hidden><span class="tile-name">Upload<br>image</span></label>
         </div>
@@ -471,7 +706,7 @@
           <div class="row"><label>fit</label><div class="chips"><label><input type="radio" name="s_fit" checked>cover</label><label><input type="radio" name="s_fit">contain</label></div></div>
         </div>
         <div class="tab-set" data-tab="text">
-          <div class="row"><label>words</label><input type="text" value="SURE SHOT"></div>
+          <div class="row"><label>words</label><input type="text" value="BAUHAUS"></div>
           <div class="row"><label>size</label><input type="range" min="10" max="200" step="1" value="96"><output>96</output></div>
           <div class="row"><label>spacing</label><input type="range" min="-20" max="40" step="1" value="4"><output>4</output></div>
         </div>
@@ -485,7 +720,7 @@
 
     <section class="specimen" id="thumb-list">
       <h2>Saved thumbnails</h2>
-      <p class="rule">Saved things that are pictures (layouts, photos) as small tiles; the one in use framed; the trashcan in a tile's corner on hover; armed (one click), the tile turns the warning red, a second click deletes.</p>
+      <p class="rule">Saved things that are pictures (layouts, photos) as small tiles; the one in use framed; the trashcan in a tile's corner on hover; armed (one click), the tile gets an ink outline and a solid ink trash, a second click deletes.</p>
       <p class="source">components.css .thumb-list · cubism</p>
       <div class="panel"><div class="pbody"><div class="grp">
         <div class="thumb-list">
@@ -496,9 +731,20 @@
       </div></div></div>
     </section>
 
+    <section class="specimen" id="persistence">
+      <h2>Persistence</h2>
+      <p class="rule">The uploaded asset is kept in IndexedDB, every control's value per tab (sessionStorage), saved settings for good (localStorage). A stored look carries the defaults it was made under.</p>
+      <p class="source">skills/panel-ui · saved-ui.js, saved-image.js</p>
+      <div class="panel"><div class="pbody">
+        <div class="grp"><h3>Your upload</h3><p class="hint">IndexedDB, the original file. Lasts until back-to-default.</p></div>
+        <div class="grp"><h3>Control values</h3><p class="hint">sessionStorage, one record per page. Lasts through refreshes, until the tab closes.</p></div>
+        <div class="grp"><h3>Saved settings</h3><p class="hint">localStorage, from the save button. Lasts for good; reset forgets them.</p></div>
+      </div></div>
+    </section>
+
     <section class="specimen" id="templates">
       <h2>Templates</h2>
-      <p class="rule">Named looks, newest first: a bordered list, the picked row inverted carrying its trashcan; armed, the row turns red and says what the next click does. Then the name field and save, one control.</p>
+      <p class="rule">Named looks, newest first: a bordered list, the picked row inverted carrying its trashcan; armed, the row turns solid ink and says what the next click does. Then the name field and save, one control.</p>
       <p class="source">components.css .template-list · cubism (after game-dev.ro)</p>
       <div class="panel"><div class="pbody"><div class="grp"><h3>Templates</h3>
         <div class="template-list">
@@ -533,15 +779,17 @@
     import { foldSections } from './js/fold.js';
     import { sideTabs, pillTabs } from './js/tabs.js';
     import { infoCard, multiPick } from './js/popover.js';
+    import { filterPills } from './js/filters.js';
     for (const panel of document.querySelectorAll('[data-specimen-folds]')) foldSections(panel, { key: 'specimen-folds' });
     // every specimen panel's sliders: the value shows, and its fine tuning comes up on a click
-    for (const range of document.querySelectorAll('.specimen input[type="range"]')) {
+    // (the mock header panel counts here too, so its sliders behave like the real thing)
+    for (const range of document.querySelectorAll('.specimen input[type="range"], .specimen-head-mock input[type="range"]')) {
       const out = range.closest('.row').querySelector('output');
       if (!out) continue; // a slider with no value shown
       const digits = (range.step.split('.')[1] ?? '').length;
       range.addEventListener('input', () => { out.value = Number(range.value).toFixed(digits); });
     }
-    for (const panel of document.querySelectorAll('.specimen .panel')) fineTune(panel);
+    for (const panel of document.querySelectorAll('.specimen .panel, .specimen-head-mock .panel')) fineTune(panel);
     // the fine tuning specimen opens on its middle row, so the arrows show before anything is clicked
     document.querySelector('[data-specimen-tuning] .row:nth-of-type(2) > output')?.click();
 
@@ -549,7 +797,17 @@
     for (const sub of document.querySelectorAll('[data-specimen-fold]')) sub.querySelector('h4').addEventListener('click', () => sub.classList.toggle('collapsed'));
 
     // side tabs, pill tabs, the info card and the multi-pick: the same helpers the pages copy in
-    for (const panel of document.querySelectorAll('.specimen .panel')) { sideTabs(panel); pillTabs(panel); infoCard(panel); multiPick(panel); }
+    for (const panel of document.querySelectorAll('.specimen .panel, .specimen-head-mock .panel')) { sideTabs(panel); pillTabs(panel); infoCard(panel); multiPick(panel); }
+
+    // the mock panel's room stepper: just cycles a number, since it has no real rooms behind it
+    {
+      const stepper = document.querySelector('.specimen-head-mock .room-stepper');
+      const label = stepper?.querySelector('.room-number');
+      let room = 1;
+      const show = () => { label.textContent = String(room).padStart(2, '0'); };
+      stepper?.querySelector('[data-mark="prev"]').addEventListener('click', () => { room = room === 1 ? 4 : room - 1; show(); });
+      stepper?.querySelector('[data-mark="next"]').addEventListener('click', () => { room = room === 4 ? 1 : room + 1; show(); });
+    }
 
     // titlebar buttons flash inverted, as when their action happened
     for (const button of document.querySelectorAll('.phead .iconbtn:not(.layout-toggle)')) {
@@ -560,11 +818,14 @@
       });
     }
 
-    // Copy a look: Alt+click copies a swatch's colour, Ctrl+Alt+click injects it into another. The cursor follows the
-    // keys over the swatches (data-copy-hover, components.css), not-allowed while nothing is copied.
+    // Copy object properties: Alt+click copies an object's corners, edge and fill (never its letter), Ctrl+Alt+click
+    // injects them into another. The cursor follows the keys over the objects (data-copy-hover, components.css),
+    // not-allowed while nothing is copied.
     {
       const demo = document.querySelector('[data-specimen-copy]');
       const note = document.querySelector('[data-specimen-copy-note]');
+      const props = ['corners', 'edge', 'fill'];
+      const list = b => { b.querySelector('.props').textContent = props.map(p => b.dataset[p]).join('\n'); };
       let copied = null, altUsed = false, over = null;
       const modeOf = e => (e.altKey && !e.shiftKey ? (e.ctrlKey || e.metaKey ? (copied ? 'paste' : 'blocked') : 'copy') : null);
       const show = e => {
@@ -577,12 +838,19 @@
         if (!mode) return;
         e.preventDefault();
         altUsed = true;
-        if (mode === 'copy') { copied = b.style.background; note.textContent = `Copied ${b.getAttribute('aria-label')}: Ctrl+Alt+click another to inject it.`; }
-        else if (mode === 'paste') { b.style.background = copied; note.textContent = `Injected into ${b.getAttribute('aria-label')}.`; }
-        else note.textContent = 'Nothing copied yet: Alt+click a swatch first.';
+        if (mode === 'copy') {
+          copied = Object.fromEntries(props.map(p => [p, b.dataset[p]]));
+          for (const other of demo.children) other.classList.toggle('is-source', other === b);
+          note.textContent = `Copied ${b.dataset.name}'s properties: Ctrl+Alt+click another to inject them.`;
+        } else if (mode === 'paste') {
+          Object.assign(b.dataset, copied);
+          list(b);
+          note.textContent = `${b.dataset.name} took the properties and kept its letter.`;
+        } else note.textContent = 'Nothing copied yet: Alt+click an object first.';
         show(e);
       };
       for (const b of demo.children) {
+        list(b);
         b.addEventListener('pointerenter', e => { over = b; show(e); });
         b.addEventListener('pointerleave', e => { over = null; show(e); });
         b.addEventListener('pointermove', show);
@@ -596,21 +864,21 @@
       });
     }
 
-    // the component pills filter the cards: toggle any number on, clear filters turns them all off again
-    {
-      const nav = document.querySelector('.specimen-nav');
-      const pills = [...nav.querySelectorAll('[data-filter]')];
-      const clear = nav.querySelector('[data-filter-clear]');
-      const apply = () => {
-        const on = new Set(pills.filter(p => p.classList.contains('is-active')).map(p => p.dataset.filter));
-        for (const card of document.querySelectorAll('.specimen-grid > .specimen')) card.classList.toggle('is-filtered-out', on.size > 0 && !on.has(card.id));
-        for (const p of pills) p.setAttribute('aria-pressed', p.classList.contains('is-active'));
-        clear.hidden = on.size === 0;
-      };
-      for (const p of pills) p.addEventListener('click', () => { p.classList.toggle('is-active'); apply(); });
-      clear.addEventListener('click', () => { for (const p of pills) p.classList.remove('is-active'); apply(); });
-      apply();
-    }
+    // the header's pills filter the cards; the filter pills card's own only toggle
+    filterPills(document.querySelector('.specimen-nav'), on => {
+      const ids = new Set(on.map(p => p.dataset.filter));
+      for (const card of document.querySelectorAll('.specimen-grid > .specimen')) card.classList.toggle('is-filtered-out', ids.size > 0 && !ids.has(card.id));
+    });
+    filterPills(document.querySelector('#filter-pills .filters'));
+
+    // the dice card: rolls its own section's sliders, snapped to each step
+    document.querySelector('#dice [data-mark="randomize"]').addEventListener('click', () => {
+      for (const range of document.querySelectorAll('#dice input[type="range"]')) {
+        const min = Number(range.min), step = Number(range.step);
+        range.value = min + Math.round(Math.random() * (range.max - min) / step) * step;
+        range.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    });
 
     // the saved layout tiles: a few outlines in black on white, as cubism draws them
     for (const [i, c] of [...document.querySelectorAll('[data-specimen-layout]')].entries()) {

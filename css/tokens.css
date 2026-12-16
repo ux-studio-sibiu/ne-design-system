@@ -17,9 +17,11 @@
   --muted: #6b6b6b;
   --faint: #d4d4d4;
   --wash: #f4f4f2;
-  --warn: #e0261d; /* the one warning red: an armed delete, the red budget tier */
-  --tier-busy: #ffd400; /* a live count past its budget: yellow, orange, red */
-  --tier-high: #ff8a00;
+  /* on a dark surface outside a panel (the filter pills): text, outline, quiet heading, the lift under the pointer */
+  --on-dark: #e6e6e6;
+  --on-dark-line: #c8c8c8;
+  --on-dark-muted: #8c8c8c;
+  --on-dark-hover: rgb(255 255 255 / .12);
   /* faces: mono for the panel, sans for running text */
   --ui-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --ui-sans: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;

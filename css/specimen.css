@@ -1,56 +1,75 @@
-/* The specimen page itself: a grey stage with the components laid out as cards. Not part of the design system:
+/* The specimen page itself: a dark stage with the components laid out as cards. Not part of the design system:
    pages take tokens.css, panel.css, controls.css and components.css, never this file. */
 
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body {
-  background: #444447; color: var(--bg);
+  background: #222; color: var(--bg);
   font-family: var(--ui-mono); font-size: 11px; line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
+/* Full width of the screen, while the content inside stays at the measure of .specimen-head-inner below. */
 .specimen-head {
-  max-width: 1240px; margin: 0 auto; padding: 40px 16px 8px;
+  width: 100%;
+  min-height: 100vh; /* the intro takes the whole first screen */
 
-  h1 { margin: 0 0 6px; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; }
-  p { margin: 0; max-width: 760px; color: #c8c8c8; }
+  h1 { margin: 0 0 18px; font-size: 39px; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+  p { margin: 0; max-width: 100%; color: #c8c8c8; }
   code { color: var(--bg); }
 }
-
-.specimen-nav {
-  max-width: 1240px; margin: 0 auto; padding: 16px 16px 0;
-  display: flex; flex-wrap: wrap; gap: 6px;
-
-  /* the pills filter the cards below: several can be on at once, none on shows every card */
-  button {
-    padding: 2px 7px; border: 1px solid #c8c8c8; background: none; color: #e6e6e6;
-    font: inherit; letter-spacing: .04em; cursor: pointer;
-  }
-  button:hover { border-color: var(--bg); color: var(--bg); }
-  button.is-active { background: var(--bg); color: var(--ink); border-color: var(--bg); }
-
-  .clear-filters {
-    display: inline-flex; align-items: center; gap: 5px;
-    border-style: dashed;
-
-    &[hidden] { display: none; }
-  }
-  .clear-icon {
-    width: 12px; height: 12px; background: currentColor;
-    mask: var(--icon-refresh) center / contain no-repeat;
-  }
+.specimen-head-inner {
+  max-width: 1240px; margin: 0 auto; padding: clamp(16px, 100vh - 600px, 100px) 16px 32px; /* less air on a short window, so the header still fits */
+  display: flex; flex-wrap: wrap; gap: 32px 80px; align-items: stretch; /* 80px: the panel's right edge to the text */
 }
+/* the mock panel on the left (order: -1 below), the text column beside it; capped, not flex-grow: 1, so on a wide
+   window the text does not stretch across the rest. */
+.specimen-head-text { flex: 0 1 540px; min-width: 280px; display: flex; flex-direction: column; }
+
+/* discovery-museum's panel, laid in the page the same way a specimen's is (panel.css's own position: fixed
+   would float it over the whole stage otherwise) — a picture of another project's UI, not a live one, so it
+   carries no audit entry and no rule/source line the way a real specimen does. It's wired up live (same as any
+   specimen's panel, index.html), so the side tabs genuinely switch panes. */
+.specimen-head-mock {
+  flex: 0 0 auto; order: -1;
+  .panel { position: relative; top: auto; right: auto; z-index: 0; width: var(--panel); max-width: 100%; }
+  .panel.has-side-tabs { margin-left: 48px; }
+  /* a fixed body height, not content's own: the four tabs' content varies a lot (Brush to Compose), and letting
+     the box itself grow and shrink with the open one made the whole header reflow on every click. pbody's own
+     overflow: hidden auto (panel.css) already scrolls a tab that runs past this. */
+  .pbody { height: 500px; }
+  /* the pager: a row on one centre line, the number midway between its arrows */
+  .room-stepper { display: flex; align-items: center; gap: 8px; }
+  .room-number { min-width: 2ch; line-height: 1; text-align: center; font-variant-numeric: tabular-nums; }
+
+  /* five marks this page's own icon set doesn't carry, because they are not part of the design system —
+     copy, undo, redo, trash, minus and tool-polygon are already defined for the real specimens below and
+     this mock reuses them as is. */
+  [data-mark="brush"] { --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M14.48 11.06L7.41 3.99l1.5-1.5c.5-.56 2.3-.47 3.51.32 1.21.8 1.43 1.28 2.91 2.1 1.18.64 2.45 1.26 4.45.85zm-.71.71L6.7 4.7 4.93 6.47c-.39.39-.39 1.02 0 1.41l1.06 1.06c.39.39.39 1.03 0 1.42-.6.6-1.43 1.11-2.21 1.69-.35.26-.7.53-1.01.84C1.43 14.23.4 16.08 1.4 17.07c.99 1 2.84-.03 4.18-1.36.31-.31.58-.66.85-1.02.57-.78 1.08-1.61 1.69-2.21.39-.39 1.02-.39 1.41 0l1.06 1.06c.39.39 1.02.39 1.41 0z'/%3E%3C/svg%3E"); }
+  [data-mark="prev"] { --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M14 5l-5 5 5 5-1 2-7-7 7-7z'/%3E%3C/svg%3E"); }
+  [data-mark="next"] { --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 15l5-5-5-5 1-2 7 7-7 7z'/%3E%3C/svg%3E"); }
+  [data-mark="compose"] { --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2.25 1h15.5c.69 0 1.25.56 1.25 1.25v15.5c0 .69-.56 1.25-1.25 1.25H2.25C1.56 19 1 18.44 1 17.75V2.25C1 1.56 1.56 1 2.25 1zM17 17V3H3v14h14zM10 6c0-1.1-.9-2-2-2s-2 .9-2 2 .9 2 2 2 2-.9 2-2zm3 5s0-6 3-6v10c0 .55-.45 1-1 1H5c-.55 0-1-.45-1-1V8c2 0 3 4 3 4s1-3 3-3 3 2 3 2z'/%3E%3C/svg%3E"); }
+  [data-mark="person"] { --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 9.25c-2.27 0-2.73-3.44-2.73-3.44C7 4.02 7.82 2 9.97 2c2.16 0 2.98 2.02 2.71 3.81 0 0-.41 3.44-2.68 3.44zm0 2.57L12.72 10c2.39 0 4.52 2.33 4.52 4.53v2.49s-3.65 1.13-7.24 1.13c-3.65 0-7.24-1.13-7.24-1.13v-2.49c0-2.25 1.94-4.48 4.47-4.48z'/%3E%3C/svg%3E"); }
+}
+
+/* where the filter pills sit in the header; their look is .filters (components.css) */
+.specimen-nav { margin-top: auto; padding-top: 16px; }
 
 .specimen-grid > .specimen.is-filtered-out { display: none; }
 
 .specimen-grid {
-  max-width: 1240px; margin: 0 auto; padding: 24px 16px 64px;
+  max-width: 1240px; margin: 0 auto; padding: 96px 16px 64px;
   /* column first: the cards run down one column, then the next, each column packed, so a short card leaves no
      hole beside a tall one; more air between cards in a column than between the columns */
   columns: 340px; column-gap: 40px;
 }
-.specimen-grid > .specimen { break-inside: avoid; margin-bottom: 72px; }
-.specimen-grid > .specimen > :last-child { margin-bottom: 14px; } /* room for the hatch shadow inside the card's box */
+/* padding-bottom, not a margin on the last child: the panel's hatch shadow overflows 12-14px past its own
+   border box (panel.css/components.css .panel::after), and a column layout decides where to break a
+   break-inside: avoid card by that card's own border box. Margin sits outside the box, so the browser could
+   (and in some Chromium versions did) break right where the hatch still needed to paint, stranding it at the
+   top of the next column instead of under this card's own panel. Padding is inside the box, so the break
+   point always clears the hatch. */
+.specimen-grid > .specimen { break-inside: avoid; margin-bottom: 72px; padding-bottom: 14px; }
 
 /* one component: its name, the rule it follows, where it lives today, then the component itself */
 .specimen {
@@ -94,6 +113,26 @@ body {
   .specimen-grid { grid-template-columns: 1fr; }
 }
 
-/* the Copy a look card's swatches: four squares in a row to copy a colour between */
-.copy-look-demo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-.copy-look-demo button { aspect-ratio: 1; height: auto; min-width: 0; padding: 0; border: 1px solid var(--ink); }
+/* the Copy object properties card: four objects that differ in shape, edge and fill, never in colour, each listing
+   its own properties, so a paste is seen and read */
+.copy-look-demo {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+
+  button, button:hover, button:active {
+    height: auto; min-width: 0; padding: 10px 6px; flex-direction: column; gap: 8px;
+    border: 1px solid var(--ink); background: var(--bg); color: var(--ink);
+  }
+  button.is-source { border-width: 3px; } /* the one copied from */
+  .sample { display: grid; place-items: center; width: 56px; height: 56px; border: 1px solid var(--ink); font-size: 18px; }
+  .props { white-space: pre-line; line-height: 1.5; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--muted); }
+  [data-corners="soft"] .sample { border-radius: 14px; }
+  [data-corners="round"] .sample { border-radius: 50%; }
+  [data-edge="thick"] .sample { border-width: 4px; }
+  [data-edge="dashed"] .sample { border: 2px dashed var(--ink); }
+  [data-edge="double"] .sample { border: 5px double var(--ink); }
+  [data-fill="light"] .sample { background: var(--faint); }
+  [data-fill="grey"] .sample { background: #8c8c8c; }
+  [data-fill="dark"] .sample { background: #444; color: var(--bg); }
+  [data-fill="white"] .sample { background: var(--bg); }
+  .sample { background-clip: padding-box !important; } /* the gaps of a dashed or double edge stay paper */
+}

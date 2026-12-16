@@ -163,7 +163,7 @@
 
 /* Saved thumbnails (layouts, photos): a wrapping row of small tiles, a layout drawn in black outlines on white, a
    photo small; the one in use is framed. The trashcan shows in a tile's corner under the pointer or focus; armed (one
-   click), the tile turns the warning red. */
+   click), the tile is outlined in ink and its trash goes solid. */
 .thumb-list {
   display: flex; flex-wrap: wrap; gap: 6px;
 
@@ -187,8 +187,8 @@
     &:hover { background: var(--ink); color: var(--bg); }
   }
   .thumb:hover .row-action, .thumb:focus-within .row-action, .thumb.is-armed .row-action { visibility: visible; }
-  .thumb.is-armed .thumb-load { outline: 2px solid var(--warn); outline-offset: 1px; }
-  .thumb.is-armed .row-action { background: var(--warn); color: #ffffff; border-color: var(--warn); }
+  .thumb.is-armed .thumb-load { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .thumb.is-armed .row-action { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 }
 .thumb-empty { margin: 0; font-size: 10px; color: var(--muted); }
 .grp h3 .layout-save.is-saved, .btnrow .is-saved { background: var(--ink); color: var(--bg); }
@@ -201,6 +201,9 @@
    the knob. The studio has none, so it is drawn in its terms: a hairline track and the
    slider's solid block for a knob, inverted to solid ink when on. The checkbox stays in the label, invisible
    but focusable, so the keyboard and screen readers still get it. */
+/* a section that is only its switch: no room kept for a body, so the title sits mid-section */
+.grp:has(> h3:only-child > .toggle) { padding-block: 12px; }
+.grp > h3:only-child:has(> .toggle) { margin-bottom: 0; }
 .grp h3 .toggle {
   position: relative;
   display: inline-flex; align-items: center; gap: 10px;
@@ -227,10 +230,17 @@
   &:has(input:checked) .when-off { visibility: hidden; }
   &:has(input:checked) .when-on { visibility: visible; }
 
-  &:hover { color: var(--muted); }
+  &:hover { color: var(--ink); } /* no hover effect: the knob says it is a switch */
   &:has(input:checked) .knob { background: var(--ink); }
   &:has(input:checked) .knob::before { background: var(--bg); transform: translateX(14px); }
   &:has(input:focus-visible) .knob { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  /* disabled: faint, as a disabled button, and it refuses the click */
+  &:has(input:disabled) { color: var(--faint); cursor: default; }
+  &:has(input:disabled) .knob { border-color: var(--faint); }
+  &:has(input:disabled) .knob::before { background: var(--faint); }
+  &:has(input:disabled:checked) .knob { background: var(--faint); }
+  &:has(input:disabled:checked) .knob::before { background: var(--bg); }
 }
 
 /* ===== rows: slider fine tuning ===== */
@@ -303,11 +313,11 @@
     &:hover { background: var(--bg); color: var(--ink); border-color: var(--bg); }
   }
 
-  /* Armed (one click on the trash, a second deletes): the whole row turns the warning red the collection uses for
-     its red budget chip, and its name reads 'delete "name"? click the trash again'. Unmistakable, unlike an
+  /* Armed (one click on the trash, a second deletes): the whole row turns solid ink, and its
+     name reads 'delete "name"? click the trash again'. The words are the warning, unlike an
      inverted icon, which looked the same as the hover it was clicked from. */
-  &.is-armed { background: var(--warn); color: #ffffff; }
-  &.is-armed .row-action { background: #ffffff; color: var(--warn); border-color: #ffffff; }
+  &.is-armed { background: var(--ink); color: var(--bg); }
+  &.is-armed .row-action { background: var(--bg); color: var(--ink); border-color: var(--bg); }
 }
 .template-empty { margin: 0; padding: 7px 6px; font-size: 10px; color: var(--muted); }
 
@@ -461,9 +471,9 @@
   .pane-title { margin: 0; padding: 12px 14px 4px; font: 700 12px var(--ui-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--ink); }
 }
 
-/* ===== copy and paste a look ===== */
-/* Alt-click an object copies its look (its settings, never its content); Ctrl+Alt-click (Cmd+Option on a Mac)
-   another injects it there. While the keys are held, the cursor over anything that takes part says what a click
+/* ===== copy and paste object properties ===== */
+/* Alt-click an object copies its properties (its settings, never its content); Ctrl+Alt-click (Cmd+Option on a Mac)
+   another injects them there. While the keys are held, the cursor over anything that takes part says what a click
    will do: an eyedropper to copy, a syringe to inject, not-allowed when nothing is copied yet. Drawn dark on a white
    outline so they show on any colour; the tip is the hotspot; the system's copy and crosshair where an svg cursor is
    refused. From stop-motion-studio (src/design-system/colourCopy.ts), after the cardboard letters page. A page sets
@@ -475,3 +485,41 @@
 [data-copy-hover="copy"], [data-copy-hover="copy"] * { cursor: var(--cursor-copy) !important; }
 [data-copy-hover="paste"], [data-copy-hover="paste"] * { cursor: var(--cursor-paste) !important; }
 [data-copy-hover="blocked"], [data-copy-hover="blocked"] * { cursor: not-allowed !important; }
+
+/* ===== filter pills =====
+   On a dark surface, outside a panel: outlined pills that filter a list, several on at once, none on showing all,
+   each category's name above its pills. Under the pointer only the background brightens, the border stays as it is.
+   On is solid white. js/filters.js works them. */
+.filters {
+  display: flex; flex-direction: column; gap: 12px;
+
+  .filter-group { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .group-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  button {
+    padding: 2px 7px; border: 1px solid var(--on-dark-line); background: none; color: var(--on-dark);
+    font: inherit; letter-spacing: .04em; cursor: pointer;
+  }
+  button:hover, button:active { background: var(--on-dark-hover); border-color: var(--on-dark-line); color: var(--bg); }
+  button.is-active { background: var(--bg); color: var(--ink); border-color: var(--bg); }
+
+  .group-name {
+    /* padded for the filled active state, pulled back so the text lines up with the pills */
+    padding: 1px 4px; margin-left: -4px; border: 0; color: var(--on-dark-muted);
+    font-size: 10px; text-transform: uppercase;
+  }
+  .group-name:hover, .group-name:active { border: 0; }
+  .group-name.is-active { color: var(--ink); }
+
+  .clear-filters {
+    align-self: flex-start;
+    display: inline-flex; align-items: center; gap: 5px;
+    border-style: dashed;
+
+    &[hidden] { display: none; }
+  }
+  .clear-icon {
+    width: 12px; height: 12px; background: currentColor;
+    mask: var(--icon-refresh) center / contain no-repeat;
+  }
+}

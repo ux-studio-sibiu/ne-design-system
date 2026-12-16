@@ -12,6 +12,7 @@
       "js/fold.js",
       "js/tabs.js",
       "js/popover.js",
+      "js/filters.js",
       "js/tooltip.js",
       "patterns/diagonal.svg"
     ],
@@ -32,9 +33,10 @@
     "--muted",
     "--faint",
     "--wash",
-    "--warn",
-    "--tier-busy",
-    "--tier-high",
+    "--on-dark",
+    "--on-dark-line",
+    "--on-dark-muted",
+    "--on-dark-hover",
     "--ui-mono",
     "--ui-sans"
   ],
@@ -144,7 +146,7 @@
         ".knob",
         ".when-on"
       ],
-      "rule": "the section's title naming the current state, both names in one cell so the knob never moves"
+      "rule": "the section's title naming the current state, both names in one cell so the knob never moves; no hover effect; disabled goes faint and refuses; alone in its section it sits mid-section"
     },
     {
       "id": "folding",
@@ -191,6 +193,18 @@
         "<textarea"
       ],
       "rule": "same row as sliders; a text field and its save button are one control; several lines (typed text) is a textarea with the text field look, resizing down only; a colour and its opacity share one row (the well, then the slider and its value, no second label, the slider's aria-label says Opacity)"
+    },
+    {
+      "id": "filter-pills",
+      "name": "Filter pills",
+      "detect": [
+        ".filters",
+        "class=\"filters",
+        ".group-pills",
+        ".clear-filters",
+        "data-filter"
+      ],
+      "rule": "filtering a list from a dark surface, outside a panel: outlined pills, several on at once, none on shows all; hover brightens the background only, the border does not change; on is solid white; a category name above its pills toggles them all; a dashed clear button shows only while something is on; filterPills(root, onChange) from js/filters.js works them"
     },
     {
       "id": "chips",
@@ -276,7 +290,7 @@
     },
     {
       "id": "copy-look",
-      "name": "Copy a look",
+      "name": "Copy object properties",
       "detect": [
         "altKey",
         "data-copy-hover",
@@ -286,7 +300,7 @@
         "copyLook",
         "pasteLook"
       ],
-      "rule": "Alt+click copies an object's look (its settings, not its content), Ctrl+Alt+click (Cmd+Option) injects it into another as one undo step; Shift held is the page's own click; while the keys are held the cursor over what takes part says it, on key down and up: an eyedropper (copy), a syringe (inject), not-allowed with nothing copied; dark on a white outline, tip as hotspot, system copy / crosshair fallback; a short note says what happened; contextmenu also pastes (Mac Ctrl+Option-click); Alt keyup after a copy is prevented (browser menu bar)"
+      "rule": "Alt+click copies an object's properties (its settings, not its content), Ctrl+Alt+click (Cmd+Option) injects them into another as one undo step; Shift held is the page's own click; while the keys are held the cursor over what takes part says it, on key down and up: an eyedropper (copy), a syringe (inject), not-allowed with nothing copied; dark on a white outline, tip as hotspot, system copy / crosshair fallback; a short note says what happened; contextmenu also pastes (Mac Ctrl+Option-click); Alt keyup after a copy is prevented (browser menu bar)"
     },
     {
       "id": "image-picker",
@@ -327,7 +341,7 @@
         ".thumb-list",
         ".thumb-load"
       ],
-      "rule": "small tiles, current framed, trash on hover, armed tile turns warning red"
+      "rule": "small tiles, current framed, trash on hover, armed tile is outlined in ink, its trash inverted"
     },
     {
       "id": "templates",
@@ -337,7 +351,7 @@
         ".template-row",
         ".row-load"
       ],
-      "rule": "bordered list newest first, picked row inverted with its trash, armed row red with explicit text, name field + save below"
+      "rule": "bordered list newest first, picked row inverted with its trash, armed row inverted with explicit text, name field + save below"
     },
     {
       "id": "patterns",

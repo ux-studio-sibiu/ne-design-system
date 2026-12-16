@@ -1,7 +1,7 @@
 ---
 name: design-system-audit
 description: >-
-  Audit a repo's control-panel UI against the panel design system (casedeschise/design-system/): find the panel
+  Audit a repo's control-panel UI against the panel design system (D:/dev/design-system/): find the panel
   elements a repo uses that the design system doesn't have, the ones it has but the repo draws differently, and
   the ones the repo builds by hand where a system component exists; then suggest the steps to sync both ways (add
   elements to the design system, bring the repo's UI in line). Report only: changes nothing until the user picks
@@ -13,7 +13,7 @@ description: >-
 # Design system audit
 
 Compare one repo (or one folder of it) with the panel design system and report what to sync. The design system
-lives in `C:\Users\razvan.turcanu\Desktop\casedeschise\design-system\`: `components.json` (the inventory, with the
+lives in `D:\dev\design-system\`: `components.json` (the inventory, with the
 selectors that give each component away), `css/` (tokens, studio panel and controls, components), `index.html`
 (the specimen, the look that counts) and `skills/panel-ui/SKILL.md` (the rules).
 

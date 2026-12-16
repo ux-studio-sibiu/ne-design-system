@@ -1,6 +1,6 @@
 # Panel design system
 
-The source of truth for how the floating control panel looks and behaves in the casedeschise prototypes: the
+The source of truth for how the floating control panel looks and behaves in the workspace prototypes: the
 randomize-studio panel, plus everything the effects-collection pages added on top of it. When a page and this
 folder disagree, this folder is right, and the page is brought in line (or, if the page found something better, the
 design system is updated first, then the page).
@@ -11,13 +11,14 @@ design system is updated first, then the page).
 - `components.json`: the inventory: every component with the selectors that give it away in a repo, the tokens,
   the icon marks, and the open decisions. The `design-system-audit` skill reads it.
 - `css/`, `js/`, `patterns/`: the files a page copies in.
+- `img/`: sample pictures for the specimen page only.
 - `skills/panel-ui/SKILL.md`: how to build a panel with the system: which component for which job, and the rules
   behind them.
 
 ## Skills
 
-The skills live here, in `skills/`, and are installed as copies in the workspace (`casedeschise/.claude/skills/`),
-so every repo under `casedeschise/` gets them:
+The skills live here, in `skills/`, and are installed as copies in the workspace (`D:\dev\.claude\skills\`),
+so every repo under `D:\dev\` gets them:
 
 - **panel-ui:** how to build a panel with the system (which component for which job, the rules).
 - **design-system-audit:** compare a repo's panel UI with the system, report what's missing or different, and
@@ -43,9 +44,10 @@ on its own (Live Server) can't reach outside itself, and a copy can be adjusted 
 | `js/fold.js` | every section folds, chevron on the left; the shut ones kept for the tab |
 | `js/tabs.js` | side tabs switch panes, pill tabs switch a section's option sets |
 | `js/popover.js` | the info card and the multi-pick: shut until pressed, Escape or a press outside shuts them |
+| `js/filters.js` | the filter pills: toggling, category names, the clear button |
 | `patterns/diagonal.svg` | the hatch the window's shadow is drawn with (panel.css reads it at `../patterns/`) |
 
-Load the CSS in that order: tokens, panel, controls, components, then the page's own. A page's own marks and
+Load the CSS in this order: tokens, panel, controls, components, tooltip, then the page's own. A page's own marks and
 layout go in its own CSS, never into these files; when one turns out to be reusable, it moves here.
 
 ## Where it came from
